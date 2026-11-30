@@ -155,8 +155,8 @@ Part A. Weights as set by the owner. Each score cites its evidence (§5).
   points from cost, or if the Gledopto's lack of fuses costs it one more point. What it
   really hinges on: paying about $30 more for fused outputs on a board made for this,
   versus the cheapest board plus an inline fuse.
-- **WLED vs the rest is not close.** B beats A2 only on lip sync and outdoor fit, by one
-  point each: to tie on one weight, lip sync would need 125 more points, or outdoor fit
+- **WLED vs the rest is not close.** B beats A2 only on lip sync (by one point) and outdoor
+  fit (by two): to tie on one weight, lip sync would need 125 more points, or outdoor fit
   63 more. C beats A2 on nothing, so no single weight can make it tie.
 - **Gates:** all four pass. A2 and C pass G2 (two lip segments) through WLED or firmware
   segments on one output if the board has only one.

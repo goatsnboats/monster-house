@@ -1,6 +1,6 @@
 # TS-004 — Lip lights: what makes the mouth, and what drives it
 
-> **Status:** Evaluating (weights set by the owner, 2026-11-30) · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** — · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
+> **Status:** Evaluating: Part A scored, Part B waits for the lip trial (weights set by the owner, 2026-11-30) · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** — · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
 
 Status moves through `Framing` → `Awaiting weights` (Stop 1) → `Evaluating` →
 `Recommended` (Stop 2) → `Decided (owner, YYYY-MM-DD, <where>)`.
@@ -83,24 +83,29 @@ The rest matter, but no option is badly off on them.
 |---|---|
 | The brain drives the lips directly (ESP32 over MQTT, no FPP) | Breaks SHW-032: the lips would no longer play from the same playlist as the voice, so keeping them in step (SYS-022) becomes our problem |
 | DMX lights or a DMX pixel decoder | Dominated: more parts (a DMX interface) for the same pixels, and harder to fake |
-| A pixel cape on the porch Pi (FPP's own outputs) | Dominated for now: puts the pixels' power and wiring at the Pi, which also runs the brain and voice; worth a look only if the porch Pi ends up beside the lips |
+| A pixel cape on the porch Pi (FPP's own outputs) | Dominated: puts the pixels' power and wiring at the Pi, which also runs the brain and voice, and Pi capes need a paid FPP license from FPP 6 (ESPArtStick M4-Pi listing, checked 2026-11-30) |
 | Hue bulb only, no LED lips, as the final mouth | Fails the purpose: one bulb can't make a mouth shape. Kept as Part B, an interim |
 
 ### Shortlist (Part A: the lip controller)
 
-**A — WLED on a QuinLED Dig-Quad (today's architecture).** A small controller sold with
-WLED installed. FPP streams lip frames to it over Wi-Fi (DDP). When FPP stops, WLED
-shows its own effect after a short wait: a slow breathe in the theme's color. Brightness
+WLED is firmware; with cost weighted higher (owner, 2026-11-30) the board under it
+matters, so option A is split in two (2026-11-30, after the first prices).
+
+**A1 — WLED on a QuinLED Dig-Quad (today's architecture).** A small controller sold with
+WLED installed, fused outputs. FPP streams lip frames to it over Wi-Fi (DDP). When FPP
+stops, WLED goes back to its own effect: a slow breathe in the theme's color. Brightness
 limit and presets are built in; set up from a phone.
 
-**B — A pixel controller FPP drives directly (e.g. a Kulp or Falcon board).** Boards made
-for show lighting, configured from FPP. Sturdy, fused outputs, the usual choice for
-Christmas-light shows. With nothing playing they hold the last frame or go dark; the idle
-breathe would be a looping FPP sequence instead.
+**A2 — WLED on a Gledopto ESP32 controller.** The same WLED, on a cheap consumer board
+sold with WLED installed. No fuses documented: an inline fuse and the box are ours.
 
-**C — ESPixelStick on an ESP32.** Open-source firmware for pixel shows (E1.31/DDP from
-FPP), on a cheap ESP32 board. Very cheap and small. Has a basic idle setting; the
-outdoor box, fusing and power are up to us.
+**B — A show-lighting pixel controller FPP drives directly (e.g. Falcon F16V5).** Boards
+made for Christmas-light shows: sturdy, fused, wired Ethernet. With nothing playing they
+hold the last frame or go dark; the idle breathe would be a looping FPP sequence instead.
+
+**C — ESPixelStick on an ESP32.** Open-source show firmware (E1.31/DDP from FPP) on a
+cheap board. Very cheap; an "effect on idle" setting that forum users find unreliable;
+the outdoor box, fusing and level shifting are up to us.
 
 ### Part B: an interim glow mouth with the Hue porch bulb
 
@@ -114,19 +119,66 @@ trial, so the owner can decide yes or no by watching.
 
 ## 5. Evidence
 
-_Not run yet: waiting for the weights (Stop 1)._
+Checked 2026-11-30. Prices are retail listings found that day, not quotes.
+
+| # | Finding | Tag | Source |
+|---|---|---|---|
+| E1 | WLED takes real-time frames (DDP, E1.31, UDP) and, when they stop, returns to its own effect after a timeout (the UDP packet carries it; 1-2 s suggested). A user confirms DDP is replaced by the default effect once packets stop | documented | [WLED UDP realtime](https://kno.wled.ge/interfaces/udp-realtime/), [WLED forum: DDP commands don't persist](https://wled.discourse.group/t/ddp-commands-dont-persist/6132) |
+| E2 | WLED has no setting to hold the last frame after the stream stops: it always falls back to its effect | documented | [WLED forum: DMX/E1.31 effect control](https://wled.discourse.group/t/dmx-e1-31-effect-control/3283) |
+| E3 | QuinLED Dig-Quad: about $39.50-49.99 pre-assembled, WLED installed, each output fused; QuinLED now points to the Dig-Next-2 as its cased, fused 4-output successor | documented | [QuinLED pre-assembled Dig-Quad](https://quinled.info/pre-assembled-quinled-dig-quad/), [QuinLED Dig-Quad](https://quinled.info/quinled-dig-quad) |
+| E4 | Gledopto GL-C-015WL (ESP32, WLED installed, 5-24 V): about €14-16 retail; no fuse ratings documented | documented | [domadoo GL-C-015WL](https://www.domadoo.fr/lv/wifi-majas-automatizacija/9668-gledopto-gl-c-015wl-led-kontrolieris-wled-esp32-524-v-15-a-800-mikroshemas-ws2811-ws2812b-sm16703p.html), [SuperLightingLED spec](https://www.superlightingled.com/product_spec.php?products_id=6168) |
+| E5 | Falcon F16V5: E1.31, Art-Net or DDP in, 16 outputs; about $280 (board), $530 ready-to-run | documented | [pixelcontroller.com F16V5](https://pixelcontroller.com/store/featured/88-f16v5.html), [store](https://pixelcontroller.com/store/2-main) |
+| E6 | Show controllers fed by FPP go blank or into test mode when no data comes; FPP has to keep sending (e.g. an idle sequence) | documented | [auschristmaslighting: FPP not blanking lights](https://auschristmaslighting.com/threads/fpp-not-blanking-lights.15600) |
+| E7 | ESPixelStick has an "effect on idle" timer, but forum users report it doesn't behave as expected with FPP | documented | [ESPixelStick releases](https://www.github.com/forkineye/ESPixelStick/releases), [auschristmaslighting: ESPixelStick effects](https://auschristmaslighting.com/goto/post?id=113773) |
+| E8 | Hue bridge, normal API: about 10 commands a second to one light (1 a second to a group); the Entertainment API streams faster, but the lights themselves update at about 12.5 a second | documented (community sources; Signify's own pages need a developer login) | [Stack Overflow: Hue command limitation](https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/22101640/philips-hue-command-limitation), [phea README](https://app.unpkg.com/phea@1.0.6/files/README.md) |
+| E9 | DDP is a small, documented UDP protocol; a fake controller can read it in a few lines | documented | [DDP spec (ddp-rs)](https://docs.rs/crate/ddp-rs/latest/source/DDPSPEC.md) |
+| E10 | Lip sync over Wi-Fi: no measurement yet. WLED and ESPixelStick receive over Wi-Fi; the F16V5 over wired Ethernet. SYS-022's window (45 ms late, 125 ms early) is wide next to a 25-50 ms frame | judgment; measured in Stage 4 (VE-401) |  |
 
 ## 6. Scores
 
-_Not run yet._
+Part A. Weights as set by the owner. Each score cites its evidence (§5).
+
+| Criterion (weight) | A1 WLED, QuinLED | A2 WLED, Gledopto | B Falcon F16V5 | C ESPixelStick |
+|---|---|---|---|---|
+| C1 Lip sync (25) | 4 (E10: Wi-Fi) | 4 (E10) | 5 (E10: wired) | 4 (E10) |
+| C2 Fails friendly (20) | 5 (E1, E2) | 5 (E1, E2) | 2 (E6) | 3 (E7) |
+| C3 Owner effort (15) | 5 (E3: pre-flashed, phone setup) | 5 (E4: pre-flashed) | 3 (E5: show-grade setup) | 2 (flash firmware, wire a level shifter) |
+| C4 Simulator parity (5) | 5 (E9) | 5 (E9) | 5 (E9) | 5 (E9) |
+| C5 Brightness cap, theme colors (10) | 5 (WLED's current limiter and presets) | 5 (same) | 3 (brightness, no presets) | 3 (brightness, basic effects) |
+| C6 Outdoor fit (10) | 4 (E3: fused; box ours) | 3 (E4: fuse and box ours) | 5 (E5) | 2 (bare board) |
+| C7 Cost (15) | 4 (E3: ~$45) | 5 (E4: ~€16) | 1 (E5: $280+) | 5 (~$15 board) |
+| **Weighted total (of 500)** | **450** | **455** | **330** | **340** |
 
 ## 7. Sensitivity
 
-_Not run yet._
+- **A1 vs A2 is a tie in all but name (450 vs 455).** It flips if outdoor fit gains 5
+  points from cost, or if the Gledopto's lack of fuses costs it one more point. What it
+  really hinges on: paying about $30 more for fused outputs on a board made for this,
+  versus the cheapest board plus an inline fuse.
+- **WLED vs the rest is not close.** B beats A2 only on lip sync and outdoor fit, by one
+  point each: to tie on one weight, lip sync would need 125 more points, or outdoor fit
+  63 more. C beats A2 on nothing, so no single weight can make it tie.
+- **Gates:** all four pass. A2 and C pass G2 (two lip segments) through WLED or firmware
+  segments on one output if the board has only one.
 
 ## 8. Recommendation
 
-_Not run yet._
+**Part A (provisional): keep WLED**, as the architecture has it. It wins clearly on
+failing friendly (its own idle breathe when FPP stops, MTH-001) and on owner effort,
+and loses little on lip sync. **The board is a close call for the owner:** the QuinLED
+(fused, made for this, about $45) or a Gledopto (about €16, fuse it ourselves).
+Claude leans to the QuinLED for a board that sits outdoors all season, but the scores
+don't separate them.
+
+Main risk: lip sync over the porch Wi-Fi (E10), the same for both. What would change
+it: a Stage 4 measurement outside SYS-022, which would favor wired Ethernet (option B, or
+WLED on a board with Ethernet). Cost to reverse: one controller and an evening; the
+strips and power stay.
+
+**Part B: pending the lip trial** (§2.1): the house preview showing a Hue glow mouth next
+to LED lips, so the owner can judge it by eye. Evidence so far (E8): the bridge takes a
+few changes a second, plenty for a breathe and a talking glow, never lip sync; the bulb
+is already owned, so it costs nothing.
 
 ## 9. Decision
 

@@ -1,6 +1,6 @@
 # User tests
 
-> **Status:** Current · **Updated:** 2026-11-26
+> **Status:** Current · **Updated:** 2026-11-30
 
 Checks that need the owner: watching it run and judging it, at the desktop now, and on
 the real devices (Pis, projectors, radar, lights) from Stage 1. Automated tests and
@@ -32,10 +32,10 @@ Kinds:
 | ID | Kind | What | From | Owed since | VE | Verdict |
 |---|---|---|---|---|---|---|
 | [UT-001](#ut-001) | desktop | Both eyes in real windows, 60 fps | Step 2 | 2026-11-23 | VE-002 | owed |
-| [UT-002](#ut-002) | desktop | The eyes follow a kid on the fake radar | Step 3 | 2026-11-23 | VE-005 | owed |
-| [UT-003](#ut-003) | desktop | A pretend visit feels right | Step 4 | 2026-11-25 | VE-005 | owed |
+| [UT-002](#ut-002) | desktop | The eyes follow a kid on the fake radar | Step 3 | 2026-11-23 | VE-005 | **pass** (2026-11-29) |
+| [UT-003](#ut-003) | desktop | A pretend visit feels right | Step 4 | 2026-11-25 | VE-005 | owed (a first run found a bug, fixed) |
 | [UT-004](#ut-004) | desktop | Decide the eyes' look on the house preview | Step 5 | 2026-11-26 | VE-005 | owed |
-| [UT-005](#ut-005) | phone | Press the buttons on the real phone | Step 6 | 2026-11-26 | VE-005 | owed: waits for lighthouse to publish the page |
+| [UT-005](#ut-005) | phone | Press the buttons on the real phone | Step 6 | 2026-11-26 | VE-005 | ambiguous: buttons work; on the phone? |
 
 All four can be done in one sitting at the desktop, with the broker running and each
 command in its own terminal. UT-003's setup covers UT-002.
@@ -58,7 +58,9 @@ command in its own terminal. UT-003's setup covers UT-002.
 
 - **Run:** as UT-003.
 - **Pass when:** dragging a kid makes both eyes follow, each at its own angle.
-- **Result:** _not yet run._
+- **Result:** **pass**, 2026-11-29, the owner at the desktop with `bin/monster`:
+  "non-headless works", and once woken "the monster tracks". The same run found that
+  dragging a kid didn't wake the monster at once; that's a UT-003 finding, fixed.
 
 ### UT-003
 
@@ -84,7 +86,13 @@ command in its own terminal. UT-003's setup covers UT-002.
   - whether a short visit is too quiet (the 10 s gap can push comments out).
 - **Pass when:** a visit plays through from asleep to goodbye and back to sleep, and it
   feels right to the owner.
-- **Result:** _not yet run._
+- **Result:** first run 2026-11-29 (owner, `bin/monster` at the desktop), not yet a
+  verdict. Found: "The monster doesn't wake up when I drag in a new target … eventually
+  the monster wakes up and tracks but not right away", and "appears to only wake up on
+  the sidewalk". Cause: a fast drag split one kid into several "new" visitors, none
+  marked coming. Fixed and merged 2026-11-30 (`cf5631f`, matched on the last reading,
+  2 m between frames). The owner also chose then that a kid standing in range should
+  wake it (SHW-003, being changed). Still to judge: the feel of a whole visit.
 
 ### UT-004
 
@@ -120,7 +128,10 @@ command in its own terminal. UT-003's setup covers UT-002.
   costume sparkles, sleep now closes the eyes, wake now opens them, mute stops the voice,
   and the mood on the page follows. Also try it away from home Wi-Fi (on Tailscale).
 - **Judge:** the page's look and the button labels.
-- **Result:** _not yet run._
+- **Result:** ambiguous, 2026-11-29: "the buttons do appear to work to wake up and sleep
+  and then the monster tracks". Not yet confirmed that this was the phone over
+  Tailscale (lighthouse's 012 is live: `tailscale serve status` showed it on
+  2026-11-29), nor timed or tried away from home.
 
 ## Done
 

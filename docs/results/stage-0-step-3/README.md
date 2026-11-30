@@ -123,3 +123,4 @@ state → eye renderer). The MQTT trip is covered by the end-to-end test instead
   `tools/results/stage_0_step_3.py`. Still to see in real windows:
   [UT-002](../../user-tests.md#ut-002).
 - **2026-11-26:** Added where to run the commands (gloss #24, #25).
+- **2026-11-30:** [UT-002](../../user-tests.md#ut-002) **passed** (the owner, 2026-11-29, with `bin/monster`).

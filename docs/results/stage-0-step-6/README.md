@@ -100,3 +100,4 @@ No desktop session is needed.
 - **2026-11-26:** SYS-038 changed by the owner to "only for the owner's devices on the
   tailnet" (option A). Draft proposal written for lighthouse, and a gloss note left for it
   (lighthouse #4).
+- **2026-11-30:** Lighthouse's proposal 012 is live (`tailscale serve` on port 8080). The owner's run (2026-11-29): wake and sleep work; whether from the phone is to be confirmed ([UT-005](../../user-tests.md#ut-005)).

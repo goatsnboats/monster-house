@@ -21,8 +21,8 @@ from dataclasses import dataclass, field
 from shared.radar_frame import RadarSite, house_to_radar, radar_to_house
 
 SMOOTH_S = 0.15            # smoothing time constant: removes jitter, adds about this much lag
-MATCH_M = 1.0              # a target this close to a visitor's last position is that visitor
-DOOR_MATCH_M = 1.5         # ... and this close for a visitor held at the door
+MATCH_M = 2.0              # a reading this close to a visitor's last reading is that visitor (20 m/s at 10 frames/s: covers mouse drags)
+DOOR_MATCH_M = 2.0         # ... and this close for a visitor held at the door
 LOST_GRACE_S = 0.5         # a visitor missing this long (outside the door zone) has left
 HEADING_WINDOW_S = 0.5     # coming vs going: position change over this long (TBD-030)
 HEADING_MIN_M_S = 0.25     # slower than this along y is neither coming nor going
@@ -48,7 +48,9 @@ class Visitor:
         return self.at_door_since is not None
 
     def distance(self, x: float, y: float) -> float:
-        return math.hypot(self.x - x, self.y - y)
+        """How far a new reading is from this visitor's last reading (not the smoothed spot,
+        which trails behind someone moving fast)."""
+        return math.hypot(self.raw[0] - x, self.raw[1] - y)
 
 
 @dataclass(frozen=True)

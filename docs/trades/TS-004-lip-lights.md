@@ -1,6 +1,6 @@
 # TS-004 — Lip lights: what makes the mouth, and what drives it
 
-> **Status:** Awaiting weights (Stop 1) · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** — · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
+> **Status:** Evaluating (weights set by the owner, 2026-11-30) · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** — · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
 
 Status moves through `Framing` → `Awaiting weights` (Stop 1) → `Evaluating` →
 `Recommended` (Stop 2) → `Decided (owner, YYYY-MM-DD, <where>)`.
@@ -58,17 +58,19 @@ study.
 
 | ID | Criterion | Weight | How measured | 1 = | 3 = | 5 = |
 |---|---|---|---|---|---|---|
-| C1 | Lip sync: lips in step with the voice | _25 (proposed)_ | Documented latency and frame rate; measured in Stage 4 | Visibly late or jumpy (over 100 ms, or under 20 frames/s) | Within SYS-022 on a good network | Well within SYS-022 with margin, steady 40+ frames/s |
-| C2 | Fails friendly: a gentle idle glow when FPP is quiet or gone | _20 (proposed)_ | Documented: does it fall back on its own | Goes dark or freezes on the last frame | Falls back, but only with extra setup or a script | Falls back on its own to a theme-colored breathe (MTH-001) |
-| C3 | Owner effort: setting it up and living with it | _15 (proposed)_ | Judgment, from the setup steps | Firmware builds, wiring and config files by hand | A web page to set up, some reading | Pre-installed, set up from a phone, plenty of how-tos |
-| C4 | Simulator parity: a fake can mimic it exactly | _10 (proposed)_ | Judgment, from its protocols | Closed or undocumented protocol | Documented, but much to fake | Small, documented input a few lines can mimic |
-| C5 | Brightness cap and theme colors held in the controller | _10 (proposed)_ | Documented | No cap; colors only from FPP | A cap, or colors, not both | Built-in brightness/current limit and presets per theme (TBD-027, TBD-035) |
-| C6 | Outdoor fit: a sealed box, fusing, 12 V power | _10 (proposed)_ | Documented | Bare board, fusing up to us | Board fits a box; fuses added by us | Made for outdoor pixel shows: fused outputs, terminal blocks |
-| C7 | Cost | _10 (proposed)_ | Documented prices, checked at scoring | Over $150 | About $75 | Under $40 |
+| C1 | Lip sync: lips in step with the voice | **25** | Documented latency and frame rate; measured in Stage 4 | Visibly late or jumpy (over 100 ms, or under 20 frames/s) | Within SYS-022 on a good network | Well within SYS-022 with margin, steady 40+ frames/s |
+| C2 | Fails friendly: a gentle idle glow when FPP is quiet or gone | **20** | Documented: does it fall back on its own | Goes dark or freezes on the last frame | Falls back, but only with extra setup or a script | Falls back on its own to a theme-colored breathe (MTH-001) |
+| C3 | Owner effort: setting it up and living with it | **15** | Judgment, from the setup steps | Firmware builds, wiring and config files by hand | A web page to set up, some reading | Pre-installed, set up from a phone, plenty of how-tos |
+| C4 | Simulator parity: a fake can mimic it exactly | **5** | Judgment, from its protocols | Closed or undocumented protocol | Documented, but much to fake | Small, documented input a few lines can mimic |
+| C5 | Brightness cap and theme colors held in the controller | **10** | Documented | No cap; colors only from FPP | A cap, or colors, not both | Built-in brightness/current limit and presets per theme (TBD-027, TBD-035) |
+| C6 | Outdoor fit: a sealed box, fusing, 12 V power | **10** | Documented | Bare board, fusing up to us | Board fits a box; fuses added by us | Made for outdoor pixel shows: fused outputs, terminal blocks |
+| C7 | Cost | **15** | Documented prices, checked at scoring | Over $150 | About $75 | Under $40 |
 
-Weights total 100. **The owner sets them at Stop 1.**
+Weights total 100. **Set by the owner, 2026-11-30, in session:** "Cost might be higher",
+then option B of three offered: cost 10 → 15, simulator parity 10 → 5, the rest as
+proposed.
 
-Why these weights: lip sync (C1) is the whole point of having lips, so it leads.
+Why the proposed weights were: lip sync (C1) is the whole point of having lips, so it leads.
 Failing friendly (C2) is a project rule, and the lips glow all evening, mostly while
 nobody talks. Owner effort (C3) matters because the owner isn't a full-time developer.
 The rest matter, but no option is badly off on them.

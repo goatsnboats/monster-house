@@ -180,3 +180,14 @@ def test_look_point_is_the_head_or_the_door():
     assert visitor_point(v, SITE) == pytest.approx((v.x, v.y, 1.0))
     run(tr, 1, 1, lambda t: [])
     assert visitor_point(v, SITE) == SITE.door_point
+
+
+@pytest.mark.parametrize("speed", [4.0, 12.0, 20.0])
+def test_a_fast_drag_is_still_one_kid_coming(speed):
+    """A mouse drag in the fake radar can move a kid metres between frames (owner's test,
+    2026-11-29): still one visitor, marked coming within about 0.6 s."""
+    tr = Tracker(SITE, HOLD)
+    dur = 3.5 / speed
+    _, events = run(tr, 0, dur + 1.5, lambda t: [(500, max(2000, 5500 - speed * 1000 * t))])
+    assert [k for k, _ in kinds(events)].count("arrived") == 1
+    assert ("coming", 1) in kinds(events)

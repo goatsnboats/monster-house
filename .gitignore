@@ -17,3 +17,6 @@ mosquitto.log
 .idea/
 *.swp
 .DS_Store
+
+# Logs from bin/monster
+logs/

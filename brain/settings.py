@@ -38,6 +38,7 @@ class Timing:
     blink_ms: int = 200
     focus_hold_s: tuple[float, float] = (3, 6)
     door_hold_s: float = 15
+    wake_linger_s: float = 2
 
 
 @dataclass(frozen=True)
@@ -76,6 +77,7 @@ def load_theme_settings(name: str = DEFAULT_THEME, themes_dir: Path = THEMES_DIR
             blink_ms=int(t["blink_ms"]),
             focus_hold_s=_span(t["focus_hold_s"]),
             door_hold_s=float(t["door_hold_s"]),
+            wake_linger_s=float(t.get("wake_linger_s", Timing.wake_linger_s)),
         )
         clips = {pool: [str(c) for c in (names or [])] for pool, names in raw["clips"].items()}
         hours = raw.get("show_hours")

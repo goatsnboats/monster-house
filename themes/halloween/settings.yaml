@@ -16,6 +16,7 @@ timing:
   blink_ms: 200
   focus_hold_s: [3, 6]
   door_hold_s: 15                         # TBD-028: starting value, tune in the simulator
+  wake_linger_s: 2                        # someone standing in range this long wakes it (owner, 2026-11-30)
 clips:
   wake: [yawn_01]
   greet: [greet_01, greet_02, greet_03, greet_04, greet_05]

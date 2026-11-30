@@ -92,7 +92,7 @@ command in its own terminal. UT-003's setup covers UT-002.
   the sidewalk". Cause: a fast drag split one kid into several "new" visitors, none
   marked coming. Fixed and merged 2026-11-30 (`cf5631f`, matched on the last reading,
   2 m between frames). The owner also chose then that a kid standing in range should
-  wake it (SHW-003, being changed). Still to judge: the feel of a whole visit.
+  wake it (SHW-003 changed 2026-11-30: 2 s in range, `wake_linger_s`). Still to judge: the feel of a whole visit.
 
 ### UT-004
 

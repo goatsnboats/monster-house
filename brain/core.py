@@ -69,6 +69,7 @@ class Brain:
         self._look_at = -1e9
         self._radar_was_online: bool | None = None
         self._last_blink = -1e9
+        self._in_range_since: dict[int, float] = {}   # visitor id -> when they came within range
 
     # ── Messages in ───────────────────────────────────────────────────────────────
 
@@ -118,11 +119,9 @@ class Brain:
         events = self.tracker.update(now, targets)
         visitor, switched = self.focus.choose(now, self.tracker, events)
         self.focus_id = visitor.id if visitor else None
-        visitors = self.tracker.visitors.values()
         senses = Senses(
             present=bool(self.tracker.visitors),
-            approaching=any(v.heading == "coming" and self.tracker.range_m(v) <= self.site.approach_range_m
-                            for v in visitors),
+            approaching=self._approaching(now),
             radar_online=self.radar.online,
             show_time=self.hold == "wake" or (self.hold != "sleep" and (
                 self.any_time or self.theme.in_show_hours(wall or dt.datetime.now()))),
@@ -160,6 +159,16 @@ class Brain:
         out += self._look_out(now)
         out += [Out(topics.fpp_playlist_start(name), b"", 1, False) for name in self.voice.take_starts()]
         return out
+
+    def _approaching(self, now: float) -> bool:
+        """Someone to wake for (SHW-003): coming toward the house within the approach range,
+        or standing within it for the theme's wake linger time (owner, 2026-11-30)."""
+        in_range = {v.id: v for v in self.tracker.visitors.values()
+                    if self.tracker.range_m(v) <= self.site.approach_range_m}
+        self._in_range_since = {vid: self._in_range_since.get(vid, now) for vid in in_range}
+        linger = self.theme.timing.wake_linger_s
+        return any(v.heading == "coming" or now - self._in_range_since[vid] >= linger
+                   for vid, v in in_range.items())
 
     # ── The owner's phone (ICD-004, SHW-019, SHW-020, SHW-023, SHW-030) ──────────────
 
@@ -208,7 +217,8 @@ class Brain:
 
     def state(self) -> dict:
         """What the phone page shows (ICD-004 state)."""
-        return {"mood": self.moods.mood.value, "muted": self.voice.muted, "theme": self.theme.name,
+        mood = "ambient" if self.moods.ambient else self.moods.mood.value
+        return {"mood": mood, "muted": self.voice.muted, "theme": self.theme.name,
                 "themes": themes()}
 
     def _look_out(self, now: float) -> list[Out]:

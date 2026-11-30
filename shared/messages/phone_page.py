@@ -20,7 +20,7 @@ ICD = "ICD-004"
 @dataclass
 class State:
     """state (owner-phone -> phone-page)."""
-    mood: Literal['asleep', 'waking', 'greeting', 'watching', 'goodbye']
+    mood: Literal['asleep', 'waking', 'greeting', 'watching', 'goodbye', 'ambient']
     muted: bool
     theme: str
     themes: list[str]
@@ -41,7 +41,7 @@ class ChooseTheme:
 @dataclass
 class Mood:
     """mood (monster-brain -> phone-page)."""
-    mood: Literal['asleep', 'waking', 'greeting', 'watching', 'goodbye']
+    mood: Literal['asleep', 'waking', 'greeting', 'watching', 'goodbye', 'ambient']
 
 
 # The class (or classes) each JSON message becomes when received.
@@ -61,7 +61,8 @@ SCHEMAS = {
                                                'waking',
                                                'greeting',
                                                'watching',
-                                               'goodbye']},
+                                               'goodbye',
+                                               'ambient']},
                              'muted': {'type': 'boolean'},
                              'theme': {'type': 'string'},
                              'themes': {'type': 'array', 'items': {'type': 'string'}}}},
@@ -86,7 +87,8 @@ SCHEMAS = {
                                               'waking',
                                               'greeting',
                                               'watching',
-                                              'goodbye']}}},
+                                              'goodbye',
+                                              'ambient']}}},
 }
 
 

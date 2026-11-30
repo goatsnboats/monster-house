@@ -49,11 +49,11 @@ once lighthouse's proposal is approved and set up
 
 | | |
 |---|---|
-| Wakes | when a kid is **coming** toward the house inside the approach range (5 m) |
+| Wakes | when a kid is **coming** toward the house inside the approach range (5 m), or stands inside it for 2 s (`wake_linger_s`) |
 | Looks | at one kid, 10 times a second: a new arrival wins, then 3–6 s each, preferring kids coming, closest breaks ties; a kid going away is watched until they leave; a kid lost at the door is looked for at the door point for the door hold (15 s) |
 | Blinks | both eyes, every 2.5–6 s while awake, and on each switch between kids |
 | Talks | wake, then greet, then a comment every 10–20 s; bye for a kid going and on goodbye; at least 10 s between lines (the greeting follows the yawn straight away) |
-| Fails friendly | radar offline: eyes open and wander, no visits, no voice. An eye offline: logged, carry on; when it's back it is told the current face. FPP silent for 2 s: carries on without voice |
+| Fails friendly | radar offline: eyes open and wander, no visits, no voice; the phone page says `ambient`. An eye offline: logged, carry on; when it's back it is told the current face. FPP silent for 2 s: carries on without voice |
 
 All timings and clip pools come from the theme (ICD-005); the radar, door and eye
 positions from `config/site.yaml` (ICD-015). The few numbers in code are how the face

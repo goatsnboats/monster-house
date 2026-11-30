@@ -1,6 +1,6 @@
 # ICD-004 — Phone buttons and current mood
 
-> **Status:** Draft (proposed format, owner to confirm) · **Updated:** 2026-11-26 · **Requirements:** SHW-030, SHW-031 · **Spec tree:** [N² chart](../requirements/spec-tree.md)
+> **Status:** Draft (proposed format, owner to confirm) · **Updated:** 2026-11-30 · **Requirements:** SHW-030, SHW-031 · **Spec tree:** [N² chart](../requirements/spec-tree.md)
 
 The owner's phone opens a small web page served by the brain, through Tailscale. The
 page shows the current mood and sends button presses and a theme choice. Nothing here
@@ -32,7 +32,7 @@ messages:
       required: [mood, muted, theme, themes]
       additionalProperties: false
       properties:
-        mood: {enum: [asleep, waking, greeting, watching, goodbye]}
+        mood: {enum: [asleep, waking, greeting, watching, goodbye, ambient]}
         muted: {type: boolean}
         theme: {type: string}
         themes: {type: array, items: {type: string}}
@@ -75,10 +75,14 @@ messages:
       required: [mood]
       additionalProperties: false
       properties:
-        mood: {enum: [asleep, waking, greeting, watching, goodbye]}
+        mood: {enum: [asleep, waking, greeting, watching, goodbye, ambient]}
     examples:
       - {mood: asleep}
 ```
+
+`ambient` (owner, 2026-11-30) means the radar is offline: the eyes are open and wander,
+with no visits and no voice (SHW-018). The brain is asleep underneath, and says `asleep`
+again when the radar is back.
 
 ## Buttons
 

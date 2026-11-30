@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# Start the whole Stage 0 monster in one go, with the phone page.
+#
+#   bin/monster                 at the desktop: both eye windows and the fake radar (drag kids)
+#   bin/monster --headless      over SSH, no screen: a scripted radar walks kids up on a loop
+#   bin/monster --preview       also the house preview window (with the eye windows)
+#   bin/monster --sound         the fake FPP plays the theme's .wav files
+#
+# Always started: the fake Falcon Player and the brain (with --any-time, so the show hours
+# don't apply). The brain serves the phone page on 127.0.0.1:8080, which Tailscale
+# publishes as https://lighthouse.tail3dcfe9.ts.net:8080/ (lighthouse proposal 012).
+#
+# Without a screen (no DISPLAY or WAYLAND_DISPLAY, as over SSH) it picks --headless itself.
+# Ctrl-C stops everything. Each program's log is in logs/<date-time>/ in the repository.
+# Run it in tmux over SSH, so a dropped connection doesn't stop it:
+#   tmux new -s mh-show    then    bin/monster    (detach: Ctrl-b d; back: tmux attach -t mh-show)
+
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+PY=.venv/bin/python
+
+mode=auto preview=0 sound=()
+for arg in "$@"; do
+    case "$arg" in
+        --headless) mode=headless ;;
+        --windows)  mode=windows ;;
+        --preview)  preview=1 ;;
+        --sound)    sound=(--sound) ;;
+        -h|--help)  sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) echo "unknown option: $arg (see bin/monster --help)"; exit 2 ;;
+    esac
+done
+if [ "$mode" = auto ]; then
+    if [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]; then mode=windows; else mode=headless; fi
+fi
+
+# Before starting anything: the broker must be up, and nothing else on the phone page's port.
+if ! "$PY" -c "from tests.test_mqtt_integration import broker_is_running as b; raise SystemExit(0 if b() else 1)"; then
+    echo "The MQTT broker isn't running on localhost:1883 (see deploy/mosquitto/README.md)."
+    exit 1
+fi
+if ss -ltn 2>/dev/null | grep -q "127.0.0.1:8080 "; then
+    echo "Something already listens on 127.0.0.1:8080: probably a brain that's still running"
+    echo "(in another terminal or tmux session). Stop it first."
+    exit 1
+fi
+
+logs="logs/$(date +%Y-%m-%d-%H%M%S)"
+mkdir -p "$logs"
+pids=()
+start() {                       # start NAME COMMAND...: in the background, logging to logs/
+    local name=$1; shift
+    "$@" >"$logs/$name.log" 2>&1 &
+    pids+=($!)
+}
+stop_all() {
+    trap - INT TERM EXIT
+    echo; echo "Stopping..."
+    kill "${pids[@]}" 2>/dev/null
+    wait 2>/dev/null
+    echo "Logs: $logs/"
+}
+trap stop_all INT TERM EXIT
+
+start fake-fpp "$PY" -m sim.fake_fpp "${sound[@]}"
+start brain "$PY" -m brain --any-time
+if [ "$mode" = windows ]; then
+    start eye-left "$PY" -m eyes --side left
+    start eye-right "$PY" -m eyes --side right
+    [ "$preview" = 1 ] && start house-preview "$PY" -m sim.house_preview
+    start fake-radar "$PY" -m sim.fake_radar
+    what="the eye windows and the fake radar: drag a kid up the path"
+else
+    start scripted-radar "$PY" -m sim.scripted_radar
+    what="no windows; a scripted radar walks kids up about every 2 minutes"
+fi
+
+echo "Monster House is running ($mode): $what."
+echo "Phone:   https://lighthouse.tail3dcfe9.ts.net:8080/"
+echo "Desktop: http://127.0.0.1:8080/"
+echo "Ctrl-C stops everything. What the monster does:"
+echo
+# Show the brain's moods, clips and phone presses as they happen, and the scripted kids.
+tail -n +1 -F "$logs/brain.log" "$logs"/scripted-radar.log 2>/dev/null \
+    | grep --line-buffered -E "mood:|phone:|clip |offline|online|walk|leave|no phone page|Error|Traceback" \
+    | sed -u -E 's/^[0-9-]+ ([0-9:]+),[0-9]+ /\1 /'

@@ -5,6 +5,7 @@ messages as the real thing:
 - **fake radar** (drag pretend visitors; mimics ESPHome's LD2450 topics). Step 3, done
 - **fake Falcon Player** (logs clip triggers, answers playing/idle, plays the theme's audio). Step 4, done
 - **pretend visit** (a scripted visit with the real brain, no windows). Step 4, done
+- **scripted radar** (pretend kids walk up on a loop over MQTT, no window; for SSH). Done
 - **house preview** (the live eyes and the lips on the house photo). Step 5, done
 
 ## Fake radar
@@ -109,3 +110,26 @@ as one. Each eye is drawn by the real eye renderer and warped onto its window.
 The window title shows the mode, color and dusk level. Run it with the brain and the
 fake radar (see `brain/README.md`) to watch a whole pretend visit on the house.
 `--screenshot file.png` draws one frame without a window.
+
+## Scripted radar
+
+```bash
+.venv/bin/python -m sim.scripted_radar            # loops; --once for one round
+```
+
+The fake radar without a window: pretend kids walk up on their own, over and over (one
+kid to the door and away, then two kids together; about 2 minutes a round), sending the
+same messages as the fake radar (ICD-002). For trying the brain and the phone page over
+SSH, where windows can't open.
+
+## Everything at once: `bin/monster`
+
+```bash
+bin/monster              # at the desktop: eye windows + fake radar (+ --preview, --sound)
+bin/monster --headless   # over SSH: scripted radar, no windows (picked by itself with no screen)
+```
+
+Starts the fake FPP, the brain (with the phone page) and either the windows or the
+scripted radar, shows the moods, clips and phone presses as they happen, and stops
+everything on Ctrl-C. Logs go to `logs/<date-time>/`. Over SSH, run it inside tmux. It
+refuses to start if the broker is down or a brain is already serving the phone page.

@@ -88,6 +88,7 @@
   - [0001 — Requirements, architecture and ICDs in Markdown and YAML, SysML-ready](/decisions/0001-requirements-and-architecture-format.md)
   - [0002 — Eye renderer: Python + moderngl + pygame-ce](/decisions/0002-eye-renderer.md)
   - [0003 — Message schemas: generate the code from the ICDs](/decisions/0003-message-schemas.md)
+  - [0004 — The lip lights run WLED on a QuinLED controller](/decisions/0004-lip-controller.md)
 - Trade studies
   - [TS-001 — How we document requirements, architecture and interfaces](/trades/TS-001-requirements-approach.md)
   - [TS-002 — Eye renderer: Python + moderngl, or Godot](/trades/TS-002-eye-renderer.md)

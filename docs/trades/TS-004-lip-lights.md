@@ -1,6 +1,6 @@
 # TS-004 — Lip lights: what makes the mouth, and what drives it
 
-> **Status:** Evaluating: Part A scored, Part B waits for the lip trial (weights set by the owner, 2026-11-30) · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** — · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
+> **Status:** Part A decided (owner, 2026-12-04, in session); Part B evaluating, waits for the lip trial · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** [0004](../decisions/0004-lip-controller.md) (Part A, Accepted) · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
 
 Status moves through `Framing` → `Awaiting weights` (Stop 1) → `Evaluating` →
 `Recommended` (Stop 2) → `Decided (owner, YYYY-MM-DD, <where>)`.
@@ -158,6 +158,18 @@ Part A. Weights as set by the owner. Each score cites its evidence (§5).
 - **WLED vs the rest is not close.** B beats A2 only on lip sync (by one point) and outdoor
   fit (by two): to tie on one weight, lip sync would need 125 more points, or outdoor fit
   63 more. C beats A2 on nothing, so no single weight can make it tie.
+- **Other weightings** (the owner asked, 2026-12-04). The same scores under the weights
+  first proposed and the three offered at Stop 1:
+
+  | Weights | A1 QuinLED | A2 Gledopto | B Falcon | C ESPixelStick |
+  |---|---|---|---|---|
+  | First proposal (cost 10) | 455 | 455 | 350 | 340 |
+  | A (cost 20) | 450 | 465 | 310 | 355 |
+  | **B (cost 15, chosen)** | 450 | 455 | 330 | 340 |
+  | C (cost 25) | 450 | 470 | 290 | 360 |
+
+  WLED leads under every one; only the board moves, toward the Gledopto as cost counts
+  more.
 - **Gates:** all four pass. A2 and C pass G2 (two lip segments) through WLED or firmware
   segments on one output if the board has only one.
 
@@ -182,7 +194,12 @@ is already owned, so it costs nothing.
 
 ## 9. Decision
 
-_Not decided._
+**Part A: A1, WLED on a QuinLED board** ([ADR 0004](../decisions/0004-lip-controller.md)).
+Decided by the owner on 2026-12-04, in session: "I think I like a1 with the outdoor
+board", choosing the fused, outdoor-made board over the Gledopto, which scored 5 points
+higher at the owner's weights. The scores alone didn't separate them (§7).
+
+**Part B (the Hue glow mouth): not decided.** Waits for the lip trial (§2.1).
 
 ## Links
 

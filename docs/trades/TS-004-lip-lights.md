@@ -1,6 +1,6 @@
 # TS-004 — Lip lights: what makes the mouth, and what drives it
 
-> **Status:** Part A decided (owner, 2026-12-04, in session); Part B evaluating, waits for the lip trial · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** [0004](../decisions/0004-lip-controller.md) (Part A, Accepted) · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
+> **Status:** Part A decided (owner, 2026-12-04, in session); Part B `Recommended` (lip trial run 2026-12-04; owner decides by watching) · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** [0004](../decisions/0004-lip-controller.md) (Part A, Accepted), [0005](../decisions/0005-hue-glow-mouth.md) (Part B, Proposed) · **Results:** [lip trial](results/TS-004/README.md) · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
 
 Status moves through `Framing` → `Awaiting weights` (Stop 1) → `Evaluating` →
 `Recommended` (Stop 2) → `Decided (owner, YYYY-MM-DD, <where>)`.
@@ -117,6 +117,16 @@ the bridge's normal API; Hue's streaming mode is faster but still one light). Th
 will check the Hue bridge's local API and limits (documented), and show it in the lip
 trial, so the owner can decide yes or no by watching.
 
+Three options, shown in the [lip trial](results/TS-004/README.md) (2026-12-04). Not
+scored: it's a look question, which the owner decides by watching (owner, 2026-12-04:
+"I want to decide by watching").
+
+| Option | What it does | What it needs |
+|---|---|---|
+| **B0 — No interim** | The porch bulb stays a porch light; the mouth waits for the LED lips (Stage 4) | Nothing |
+| **B1 — Steady glow** | Breathes while asleep; one bright level (90 %) while a clip plays | "A clip is playing", which the brain already has from FPP (ICD-003), and a small Hue sender |
+| **B2 — Follows the voice** | Breathes while asleep; while talking, brightness follows how open the mouth is, 10 changes a second | B1's, plus each clip's loudness or lip track where the sender is (nothing has it today) |
+
 ## 5. Evidence
 
 Checked 2026-11-30. Prices are retail listings found that day, not quotes.
@@ -133,6 +143,11 @@ Checked 2026-11-30. Prices are retail listings found that day, not quotes.
 | E8 | Hue bridge, normal API: about 10 commands a second to one light (1 a second to a group); the Entertainment API streams faster, but the lights themselves update at about 12.5 a second | documented (community sources; Signify's own pages need a developer login) | [Stack Overflow: Hue command limitation](https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/22101640/philips-hue-command-limitation), [phea README](https://app.unpkg.com/phea@1.0.6/files/README.md) |
 | E9 | DDP is a small, documented UDP protocol; a fake controller can read it in a few lines | documented | [DDP spec (ddp-rs)](https://docs.rs/crate/ddp-rs/latest/source/DDPSPEC.md) |
 | E10 | Lip sync over Wi-Fi: no measurement yet. WLED and ESPixelStick receive over Wi-Fi; the F16V5 over wired Ethernet. SYS-022's window (45 ms late, 125 ms early) is wide next to a 25-50 ms frame | judgment; measured in Stage 4 (VE-401) |  |
+| E11 | Signify's guidance, quoted from its developer pages: "roughly 10 commands per second to the /lights resource with a 100ms gap between each API call", groups 1 a second. Confirms E8's normal-API figures | documented (quoted on a forum; Signify's page needs a developer login, checked 2026-12-04) | [openHAB forum, quoting Hue System Performance](https://community.openhab.org/t/hue-lights-misbehaving/59156/9) |
+| E12 | Bridge latency, from the same Signify page: 55 ms average for a brightness change, 95 ms with color, 125 ms with color and on | documented (same) | same |
+| E13 | The trial's line changes mouth shape 7.2 times a second; the shortest shape is 60 ms. LED lips at 50 ms frames show all 23 shapes; 6 are shorter than the Hue's 100 ms between commands, and one bulb can't show a shape anyway, only how open the mouth is | measured (trial model, hand-timed line) | [lip trial](results/TS-004/README.md), `results.json` |
+| E14 | The four looks on the house preview, as clips to watch on a phone | measured (trial) | [lip trial clips](results/TS-004/README.md#the-clips) |
+| E15 | The porch sconce is purple in the photo: the Hue bulb is a color bulb | judgment (from the photo) | `docs/reference/house-front.jpg` |
 
 ## 6. Scores
 
@@ -187,10 +202,35 @@ it: a Stage 4 measurement outside SYS-022, which would favor wired Ethernet (opt
 WLED on a board with Ethernet). Cost to reverse: one controller and an evening; the
 strips and power stay.
 
-**Part B: pending the lip trial** (§2.1): the house preview showing a Hue glow mouth next
-to LED lips, so the owner can judge it by eye. Evidence so far (E8): the bridge takes a
-few changes a second, plenty for a breathe and a talking glow, never lip sync; the bulb
-is already owned, so it costs nothing.
+**Part B: the owner decides by watching** the [lip trial's clips](results/TS-004/README.md#the-clips)
+(E14). What the trial shows:
+
+- One bulb can't make a mouth shape, and 10 changes a second can't follow them (E11, E13):
+  the most a glow mouth can say is "the monster is talking now" (B1) or a pulse per
+  syllable or so (B2). The LED lips show every shape.
+- The bulb costs nothing (owned) and the bridge's local API needs no cloud (E8).
+
+**If the owner wants an interim at all, Claude leans to B1 (steady)** (judgment): it needs
+only what the brain already knows (a clip is playing, ICD-003), so it is a few lines in a
+small sender, and it is thrown away cheaply at Stage 4. B2's extra liveliness needs each
+clip's loudness or lip track fed to the sender, work that the LED lips make redundant a
+stage later. **Whether either beats B0 (no interim) is the look question**: does the glow
+read as the monster talking, with the eyes, from the street? Claude can't judge that from
+silent clips.
+
+Main risks (judgment): the porch light is also the household's porch light, so Hue app
+schedules or other automations would fight the sender during show hours; if the sender
+stops, the bulb stays where it was last set (not a breathe), so the sender must leave it
+as a plain porch light when it stops or the show ends; brightness near neighbors
+(TBD-027). What would change it: hearing the voice with the glow (Stage 3), or the owner
+finding the glow reads as a flickering porch light. Cost to reverse: none for B0; for B1
+or B2, removing a small sender and its topic.
+
+**Couplings** (if B1 or B2): a new message (brain → glow mouth) in `shared/` and an ICD,
+which is a message-format change for the owner to approve; a component and requirements
+for the sender (Stage 3, retired or kept as an accent at Stage 4); a simulator (the
+house preview can be it, like this trial); a Hue bridge app key, a secret kept out of the
+repo; and, for B2, a per-clip loudness or lip track the brain or sender can read.
 
 ## 9. Decision
 
@@ -199,10 +239,13 @@ Decided by the owner on 2026-12-04, in session: "I think I like a1 with the outd
 board", choosing the fused, outdoor-made board over the Gledopto, which scored 5 points
 higher at the owner's weights. The scores alone didn't separate them (§7).
 
-**Part B (the Hue glow mouth): not decided.** Waits for the lip trial (§2.1).
+**Part B (the Hue glow mouth): not decided.** The lip trial ran on 2026-12-04
+([results](results/TS-004/README.md)); [ADR 0005](../decisions/0005-hue-glow-mouth.md) is
+drafted as Proposed for the owner's decision.
 
 ## Links
 
 - Gloss #22 and #23 (2026-11-23), the owner's questions.
+- [Lip trial results](results/TS-004/README.md) (Part B), trial code in `trials/ts-004-lip-lights/`.
 - Architecture §5 (mouth), §3a (FPP); MTH-001 to MTH-006; ICD-006.
 - TBD-027 (brightness cap), TBD-035 (idle color per theme).

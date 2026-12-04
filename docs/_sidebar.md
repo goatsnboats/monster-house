@@ -84,6 +84,7 @@
   - [Stage 0, Step 4: the monster brain, first version](/results/stage-0-step-4/README.md)
   - [Stage 0, Step 5: house preview](/results/stage-0-step-5/README.md)
   - [Stage 0, Step 6: phone buttons](/results/stage-0-step-6/README.md)
+  - [Stage 0, Step 8: ready for the Pi](/results/stage-0-step-8/README.md)
 - Decisions (ADRs)
   - [0001 — Requirements, architecture and ICDs in Markdown and YAML, SysML-ready](/decisions/0001-requirements-and-architecture-format.md)
   - [0002 — Eye renderer: Python + moderngl + pygame-ce](/decisions/0002-eye-renderer.md)
@@ -107,5 +108,7 @@
   - [TS-NNN — &lt;the question, in a few words&gt;](/templates/trade-study.md)
 - Design
   - [Doc feedback — design note](/design/doc-feedback.md)
+- Guides
+  - [First install: the one-eye test](/guides/one-eye-install.md)
 - Proposals
   - [Proposal for lighthouse: publish the Monster House phone page on the tailnet](/proposals/lighthouse-phone-page.md)

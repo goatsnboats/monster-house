@@ -35,6 +35,7 @@ Kinds:
 | [UT-002](#ut-002) | desktop | The eyes follow a kid on the fake radar | Step 3 | 2026-11-23 | VE-005 | **pass** (2026-11-29) |
 | [UT-003](#ut-003) | desktop | A pretend visit feels right | Step 4 | 2026-11-25 | VE-005 | owed (a first run found a bug, fixed) |
 | [UT-004](#ut-004) | desktop | Decide the eyes' look on the house preview | Step 5 | 2026-11-26 | VE-005 | owed |
+| [UT-006](#ut-006) | device | One eye in one window: the first install | Step 8 | 2026-11-30 | VE-101, VE-102, VE-103 | owed: needs a Pi and projector (Stage 1) |
 | [UT-005](#ut-005) | phone | Press the buttons on the real phone | Step 6 | 2026-11-26 | VE-005 | ambiguous: buttons work; on the phone? |
 
 All four can be done in one sitting at the desktop, with the broker running and each
@@ -132,6 +133,22 @@ command in its own terminal. UT-003's setup covers UT-002.
   and then the monster tracks". Not yet confirmed that this was the phone over
   Tailscale (lighthouse's 012 is live: `tailscale serve status` showed it on
   2026-11-29), nor timed or tried away from home.
+
+### UT-006
+
+**One eye in one window: the first install.** The first device test (Stage 1), from
+Step 8.
+
+- **Before:** a Pi 5 and a projector bought (CDR-1). The broker opened to the pods
+  (a lighthouse proposal), or not, for a first look.
+- **Run:** `deploy/eye-pod/README.md` (flash, `install.sh`), then the checklist
+  [First install: the one-eye test](guides/one-eye-install.md).
+- **Pass when:** the eye starts full screen at boot with no text or cursor, reads from the
+  street, follows the brain's look points, keeps going when the network drops, and comes
+  back by itself after a power cut. Measure the frame rate on the Pi (UT-001's question).
+- **Also settles:** whether moderngl builds and runs under kmsdrm on the Pi, and Python
+  3.13 (SYS-039).
+- **Result:** _not yet run._
 
 ## Done
 

@@ -1,6 +1,6 @@
 # Build results
 
-> **Status:** Current · **Updated:** 2026-11-26
+> **Status:** Current · **Updated:** 2026-11-30
 
 Evidence that each build step does what the [Stage 0 plan](../stage-0-plan.md) says it
 should: pictures of it working, the tests that check it, and what is still unchecked.
@@ -23,3 +23,4 @@ step go to gloss as notes, not here.
 | [Stage 0, Step 4: monster brain](stage-0-step-4/README.md) | A pretend visit from asleep to goodbye and back; switching between kids; failures | 2026-11-25 |
 | [Stage 0, Step 5: house preview](stage-0-step-5/README.md) | The live eyes and lips on the house photo; eye modes, iris colors, expressions | 2026-11-26 |
 | [Stage 0, Step 6: phone buttons](stage-0-step-6/README.md) | The phone page; a press reaching the eyes in under 25 ms | 2026-11-26 |
+| [Stage 0, Step 8: ready for the Pi](stage-0-step-8/README.md) | The eye-pod setup and the first-install checklist, checked without a Pi | 2026-11-30 |

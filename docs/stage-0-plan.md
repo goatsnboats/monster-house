@@ -87,8 +87,9 @@ _Starting values (owner, 2026-11-24), all in `themes/halloween/settings.yaml` to
 - [ ] Rough voice lines recorded on a phone (yawn, 5 greetings, 5 comments, 2 goodbyes, costume compliments, burp), dropped into `themes/halloween/audio/`.
 
 ## Step 8 — Ready for the Pi (February)
-- [ ] A setup script that turns a fresh Raspberry Pi OS Lite (64-bit) install on a Pi 5 (1GB) into an eye pod: dependencies, renderer as a system service, full-screen on KMS/DRM, cursor hidden, starts at boot.
-- [ ] A first-install checklist for the one-eye test (projector, screen, mask, shroud, mirroring, rotation).
+- [x] A setup script that turns a fresh Raspberry Pi OS Lite (64-bit) install on a Pi 5 (1GB) into an eye pod: dependencies, renderer as a system service, full-screen on KMS/DRM, cursor hidden, starts at boot (`deploy/eye-pod/`, 2026-11-30; dry-run tested, no Pi yet).
+- [x] A first-install checklist for the one-eye test (projector, screen, mask, shroud, mirroring, rotation): [guides/one-eye-install.md](guides/one-eye-install.md).
+- [ ] The first real run on a Pi: [UT-006](user-tests.md#ut-006) (Stage 1).
 
 **Done when:** the setup is documented well enough to run the moment the Pi arrives.
 

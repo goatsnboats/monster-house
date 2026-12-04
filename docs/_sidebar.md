@@ -90,6 +90,7 @@
   - [0002 — Eye renderer: Python + moderngl + pygame-ce](/decisions/0002-eye-renderer.md)
   - [0003 — Message schemas: generate the code from the ICDs](/decisions/0003-message-schemas.md)
   - [0004 — The lip lights run WLED on a QuinLED controller](/decisions/0004-lip-controller.md)
+  - [0005 — The Hue porch bulb is a steady glow mouth until the LED lips exist](/decisions/0005-hue-glow-mouth.md)
 - Trade studies
   - [TS-001 — How we document requirements, architecture and interfaces](/trades/TS-001-requirements-approach.md)
   - [TS-002 — Eye renderer: Python + moderngl, or Godot](/trades/TS-002-eye-renderer.md)
@@ -105,6 +106,7 @@
       - Figures
         - [Palette check for the TS-002 charts](/trades/results/TS-002/figures/palette-validator.md)
     - [TS-003 results report — message schemas in code](/trades/results/TS-003/README.md)
+    - [TS-004 results report — the lip trial: LED lips or a Hue glow mouth](/trades/results/TS-004/README.md)
 - Templates
   - [NNNN — &lt;decision in a few words&gt;](/templates/adr.md)
   - [TS-NNN — &lt;the question, in a few words&gt;](/templates/trade-study.md)

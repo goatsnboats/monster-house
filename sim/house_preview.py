@@ -59,7 +59,7 @@ void main() {
 """
 
 FRAG_PHOTO = """#version 300 es
-precision mediump float;
+precision highp float;           // the same precision as the vertex stage: strict GLES drivers (Mesa, the Pi) require it
 in vec2 v_photo;
 out vec4 color;
 uniform sampler2D u_tex;

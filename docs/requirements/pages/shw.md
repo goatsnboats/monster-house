@@ -32,7 +32,7 @@ While Asleep, the brain shall keep the eyes in the asleep expression with an occ
 
 ## SHW-003
 
-When a visitor coming toward the house enters the approach zone, the brain shall start Waking within its share of SYS-020 (TBD-034): open the eyes, look around, lock on and trigger the wake clip.
+When a visitor coming toward the house enters the approach zone, or a visitor stays in the approach zone for the theme's wake linger time, the brain shall start Waking within its share of SYS-020 (TBD-034): open the eyes, look around, lock on and trigger the wake clip.
 
 | | |
 |---|---|

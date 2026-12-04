@@ -143,3 +143,4 @@ Technical calls Claude made during the step. Overturn any of them with a gloss c
   [UT-003](../../user-tests.md#ut-003).
 - **2026-11-26:** Added where to run the commands (gloss #24, #25).
 - **2026-11-30:** The owner's first desktop run (2026-11-29) found the monster slow to wake when a kid was dragged in fast: one kid split into several "new" visitors, none marked coming. Fixed (`cf5631f`): visitors are matched on their last reading, up to 2 m between frames, so drags up to 20 m/s wake it within about 0.5 s. `bin/monster` now starts everything in one go. See [UT-003](../../user-tests.md#ut-003).
+- **2026-11-30:** The owner chose: a kid standing in the approach zone for 2 s wakes the monster too (SHW-003; new theme timing `wake_linger_s`, ICD-005). With the radar offline the mood now reads `ambient`, not `asleep` (ICD-004).

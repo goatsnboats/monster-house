@@ -101,3 +101,4 @@ No desktop session is needed.
   tailnet" (option A). Draft proposal written for lighthouse, and a gloss note left for it
   (lighthouse #4).
 - **2026-11-30:** Lighthouse's proposal 012 is live (`tailscale serve` on port 8080). The owner's run (2026-11-29): wake and sleep work; whether from the phone is to be confirmed ([UT-005](../../user-tests.md#ut-005)).
+- **2026-11-30:** The page shows `ambient` while the radar is offline (owner's choice; ICD-004), so the screenshot's `asleep` above is now `ambient`.

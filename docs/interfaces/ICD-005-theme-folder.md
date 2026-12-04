@@ -1,6 +1,6 @@
 # ICD-005 — Theme folder
 
-> **Status:** Draft (new keys proposed, owner to confirm) · **Updated:** 2026-11-09 · **Requirements:** THM-001, SHW-027, EYE-016 · **Spec tree:** [N² chart](../requirements/spec-tree.md)
+> **Status:** Draft (new keys proposed, owner to confirm) · **Updated:** 2026-11-30 · **Requirements:** THM-001, SHW-027, EYE-016 · **Spec tree:** [N² chart](../requirements/spec-tree.md)
 
 A theme is a folder that gives the same hardware a holiday personality (architecture §9).
 The brain reads its timings, clip pools and show hours; the eyes read its art and colors;
@@ -10,6 +10,8 @@ Falcon Player gets its audio and sequences through xLights (ICD-012).
 - the eye and radar positions and the head height move to the site config
   ([ICD-015](ICD-015-site-config.md)), because they describe the house, not the holiday
   (spec tree Q6);
+- new timing key `wake_linger_s` (owner, 2026-11-30): someone standing in the approach
+  zone this long wakes the monster, as well as someone coming toward the house (SHW-003)
 - new timing keys: `snore_every_s` (architecture says "about every 30 s"), `min_gap_s`
   (§3b, 10 s), `focus_hold_s` (§3b, 3–6 s), `blink_every_s` and `blink_ms` (from the
   eye sketch: 2.5–6 s and 200 ms), `door_hold_s` (TBD-028);
@@ -53,6 +55,7 @@ files:
             blink_ms: {type: integer, minimum: 0}
             focus_hold_s: {type: array, items: {type: number, minimum: 0}}
             door_hold_s: {type: number, minimum: 0}
+            wake_linger_s: {type: number, minimum: 0}
         clips:
           type: object
           required: [wake, greet, comment, bye, costume, burp, sing, snore, door, arrival]

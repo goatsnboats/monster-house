@@ -84,7 +84,8 @@ def test_radar_offline_means_ambient_eyes_and_no_voice(tmp_path):
     v.radar_status(b"offline")
     t0 = v.t
     v.run(30)
-    assert v.moods()[-1] == "asleep"
+    assert v.moods()[-1] == "ambient"                          # ICD-004 (owner, 2026-11-30)
+    assert v.brain.state()["mood"] == "ambient"
     assert v.expressions(since=t0)[-1] == "neutral"            # eyes open and wandering
     assert isinstance(v.looks(since=t0)[-1][1], eyes.LookIdle)
     assert len(v.blinks(since=t0)) >= 5
@@ -126,3 +127,27 @@ def test_never_two_blinks_in_a_row(tmp_path):
     v.run(90, lambda t: [a(t), b(t)])
     times = v.blinks()
     assert min(q - p for p, q in zip(times, times[1:])) >= 0.5 - 1e-9
+
+
+def test_radar_back_says_asleep_again(tmp_path):
+    v = Visit(tmp_path)
+    v.radar_status(b"offline")
+    v.run(1)
+    v.radar_status(b"online")
+    v.run(1)
+    assert v.moods()[-2:] == ["ambient", "asleep"]
+
+
+def test_a_kid_standing_in_range_wakes_it_after_the_linger_time(tmp_path):
+    """Owner, 2026-11-30: a kid clicked onto the walk and left standing wakes the monster."""
+    v = Visit(tmp_path)
+    linger = v.theme.timing.wake_linger_s
+    v.run(6, lambda t: [Kid(0.5, 3.0)] if t >= 1 else [])
+    woke = [t for t, m in v.mood_changes() if m == "waking"]
+    assert woke and linger + 1 <= woke[0] <= linger + 1.4
+
+
+def test_someone_standing_outside_the_approach_range_does_not_wake_it(tmp_path):
+    v = Visit(tmp_path)
+    v.run(10, lambda t: [Kid(0.5, 5.8)])                       # on the sidewalk, 5.8 m out
+    assert v.moods() == ["asleep"]

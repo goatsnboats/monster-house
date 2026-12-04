@@ -195,7 +195,8 @@ class MoodMachine:
         self._spoke = False
         self._drooped = False
         self._flutter_until = None
-        self._out.append(Action("mood", mood.value))
+        shown = "ambient" if self.ambient and mood is Mood.ASLEEP else mood.value
+        self._out.append(Action("mood", shown))          # ICD-004: ambient while the radar is offline
         if self.ambient and mood is Mood.ASLEEP:
             self._expression(AMBIENT_EXPRESSION)
         else:
@@ -226,6 +227,7 @@ class MoodMachine:
         if want != self.ambient:
             self.ambient = want
             self._flutter_until = None
+            self._out.append(Action("mood", "ambient" if want else "asleep"))
             self._expression(AMBIENT_EXPRESSION if want else "asleep")
             if want:
                 self._schedule_blink(now)

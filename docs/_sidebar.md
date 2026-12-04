@@ -105,6 +105,7 @@
       - Figures
         - [Palette check for the TS-002 charts](/trades/results/TS-002/figures/palette-validator.md)
     - [TS-003 results report — message schemas in code](/trades/results/TS-003/README.md)
+    - [TS-004 results report — the lip trial: LED lips or a Hue glow mouth](/trades/results/TS-004/README.md)
 - Templates
   - [NNNN — &lt;decision in a few words&gt;](/templates/adr.md)
   - [TS-NNN — &lt;the question, in a few words&gt;](/templates/trade-study.md)

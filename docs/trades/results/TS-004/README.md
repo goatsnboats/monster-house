@@ -6,6 +6,7 @@
 > computer voice (local-llm's Piper service, its default voice), in two versions:
 > natural, and about 4 semitones lower. Turn your phone's sound on. The GIFs are silent
 > previews. The voice is a stand-in: the monster's real voice isn't chosen yet (TBD-011).
+> The players and file links are written for the docs site; on GitHub they won't play.
 
 This report backs up TS-004 Part B: should the Hue porch bulb be an interim "glow mouth"
 until the LED lips exist (Stage 4)? It is a look question, so the evidence is mostly
@@ -46,9 +47,9 @@ each panel says what the lips or bulb are doing; the bar at the bottom shows the
 
 ### 1. LED lips, straight and curved
 
-<video controls playsinline preload="metadata" src="clips/01-led-lips.mp4" width="100%"></video>
+<video controls playsinline preload="metadata" src="trades/results/TS-004/clips/01-led-lips.mp4" width="100%"></video>
 
-With sound: [natural voice](clips/01-led-lips.mp4) · [lower voice](clips/01-led-lips-lower.mp4) (MP4, under 1 MB). Silent preview:
+With sound: <a href="trades/results/TS-004/clips/01-led-lips.mp4">natural voice</a> · <a href="trades/results/TS-004/clips/01-led-lips-lower.mp4">lower voice</a> (MP4, under 1 MB). Silent preview:
 
 ![LED lips: straight (left), curved smile (right)](clips/01-led-lips.gif)
 
@@ -64,9 +65,9 @@ With sound: [natural voice](clips/01-led-lips.mp4) · [lower voice](clips/01-led
 
 ### 2. Hue glow mouth, two styles
 
-<video controls playsinline preload="metadata" src="clips/02-hue-glow.mp4" width="100%"></video>
+<video controls playsinline preload="metadata" src="trades/results/TS-004/clips/02-hue-glow.mp4" width="100%"></video>
 
-With sound: [natural voice](clips/02-hue-glow.mp4) · [lower voice](clips/02-hue-glow-lower.mp4) (MP4, under 1 MB). Silent preview:
+With sound: <a href="trades/results/TS-004/clips/02-hue-glow.mp4">natural voice</a> · <a href="trades/results/TS-004/clips/02-hue-glow-lower.mp4">lower voice</a> (MP4, under 1 MB). Silent preview:
 
 ![Hue glow: follows the voice (left), steady while talking (right)](clips/02-hue-glow.gif)
 
@@ -80,9 +81,9 @@ No LED lips: only the porch sconce right of the door, which is the Hue bulb.
 
 ### 3. All four together
 
-<video controls playsinline preload="metadata" src="clips/03-all-four.mp4" width="100%"></video>
+<video controls playsinline preload="metadata" src="trades/results/TS-004/clips/03-all-four.mp4" width="100%"></video>
 
-With sound: [natural voice](clips/03-all-four.mp4) · [lower voice](clips/03-all-four-lower.mp4) (MP4, under 1 MB). Silent preview:
+With sound: <a href="trades/results/TS-004/clips/03-all-four.mp4">natural voice</a> · <a href="trades/results/TS-004/clips/03-all-four-lower.mp4">lower voice</a> (MP4, under 1 MB). Silent preview:
 
 ![All four looks](clips/03-all-four.gif)
 
@@ -100,7 +101,7 @@ lips (bottom two). `rest`, `MBP`, `E`, `AI` and `O` are architecture §5's; `U`,
   this machine (`127.0.0.1:10200`, documented for local clients in local-llm's
   `docs/clients.md`), in its default voice; nothing was downloaded or changed there. The
   lower copy is pitched down by a factor of 0.8 (about 4 semitones) and sped back up, so
-  it has the same timing (ffmpeg `asetrate`, `atempo`). Files in [`audio/`](audio/).
+  it has the same timing (ffmpeg `asetrate`, `atempo`). Files: <a href="trades/results/TS-004/audio/line-natural.wav">natural</a>, <a href="trades/results/TS-004/audio/line-lower.wav">lower</a> (WAV).
 - **The lip track: a timed list of mouth shapes, not a clip's loudness.** There are no
   recordings of the monster yet (Step 7). The real lips will be driven by xLights, which breaks a
   line into mouth shapes from its text (Preston Blair set) and exports one frame every
@@ -133,8 +134,8 @@ Tagged as in the study. E1–E10 are the study's; E11–E15 are new.
 |---|---|---|---|
 | E11 | Signify's guidance, quoted from its developer pages: "stay at roughly 10 commands per second to the /lights resource with a 100ms gap between each API call. For /groups commands you should keep to a maximum of 1 per second" | documented (Signify's text, quoted on a community forum; Signify's own page needs a developer login, checked 2026-12-04) | [openHAB forum, 2018-12-09, quoting Hue System Performance](https://community.openhab.org/t/hue-lights-misbehaving/59156/9) |
 | E12 | Average latency through the bridge: 55 ms for a brightness change, 95 ms for brightness and color, 125 ms for brightness, color and on | documented (same quoted block, from the same Signify page) | same |
-| E13 | The line (Piper, 2.32 s) changes mouth shape 9.5 times a second (22 shapes); the shortest lasts 30 ms, the median 70 ms. LED lips at one frame every 50 ms show 21 of the 22 (a 30 ms `etc` falls between frames); 13 are shorter than the Hue's 100 ms between commands. (First run, with a slower hand-timed line of 3.2 s: 7.2 a second, all 23 shown, 6 shorter than 100 ms) | measured (trial model; shapes hand-timed to a computer voice) | [`results.json`](results.json) |
-| E14 | The Hue "follow" style sends 32 commands during the line, 45–100 %; "steady" sends the same 32 at 90 % (the model re-sends every 0.1 s; a real sender would send one) | measured (trial model) | [`logs/`](logs/) |
+| E13 | The line (Piper, 2.32 s) changes mouth shape 9.5 times a second (22 shapes); the shortest lasts 30 ms, the median 70 ms. LED lips at one frame every 50 ms show 21 of the 22 (a 30 ms `etc` falls between frames); 13 are shorter than the Hue's 100 ms between commands. (First run, with a slower hand-timed line of 3.2 s: 7.2 a second, all 23 shown, 6 shorter than 100 ms) | measured (trial model; shapes hand-timed to a computer voice) | <a href="trades/results/TS-004/results.json">results.json</a> |
+| E14 | The Hue "follow" style sends 32 commands during the line, 45–100 %; "steady" sends the same 32 at 90 % (the model re-sends every 0.1 s; a real sender would send one) | measured (trial model) | <a href="trades/results/TS-004/logs/hue-follow-commands.csv">follow log</a>, <a href="trades/results/TS-004/logs/hue-steady-commands.csv">steady log</a> |
 | E15 | The porch sconce is purple in the photo, so the Hue bulb is a color bulb | judgment (from `docs/reference/house-front.jpg`) | |
 
 ## Limitations

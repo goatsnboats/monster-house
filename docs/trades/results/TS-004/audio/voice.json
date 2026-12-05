@@ -1,0 +1,9 @@
+{
+  "rate": 22050,
+  "width": 2,
+  "channels": 1,
+  "seconds": 2.322,
+  "text": "Hi there! Ooh, I love your costume!",
+  "service": "Piper, 127.0.0.1:10200 (local-llm), default voice",
+  "lowered_by": 0.8
+}

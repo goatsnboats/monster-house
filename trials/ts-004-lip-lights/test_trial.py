@@ -16,7 +16,7 @@ def test_every_shape_in_the_line_is_defined_and_times_rise():
 
 
 def test_shape_at_holds_until_the_next_shape():
-    assert track.shape_at(0.07) == "AI"
+    assert track.shape_at(0.11) == "AI"
     assert track.shape_at(0.29) == "AI"
     assert track.shape_at(0.30) == "etc"
     assert track.shape_at(-0.1) is None and track.shape_at(track.LINE_SECONDS) is None
@@ -41,7 +41,7 @@ def test_rest_lights_the_center_third_only():
 def test_lip_frames_hold_for_a_whole_frame():
     t = track.LINE_AT + 0.30 + 0.01            # "etc" started at 0.30, mid-frame
     assert looks.led_profiles(t)[2] == "mouth: etc"
-    t = track.LINE_AT + 0.38 + 0.01            # "E" starts at 0.38, but the frame began at 0.35
+    t = track.LINE_AT + 0.36 + 0.01            # "E" starts at 0.36, but the frame began at 0.35
     assert looks.led_profiles(t)[2] == "mouth: etc"
 
 
@@ -59,5 +59,5 @@ def test_hue_bulb_sends_at_its_rate_and_lags():
 
 def test_follow_glow_is_brighter_on_open_shapes():
     ai = track.LINE_AT + 0.25                  # end of "Hi" (AI, wide open)
-    rest = track.LINE_AT + 1.42                # end of the pause after "Ooh"
+    rest = track.LINE_AT + 0.84                # end of the pause after "there!"
     assert looks.hue_wanted(ai, "follow") > looks.hue_wanted(rest, "follow") + 0.2

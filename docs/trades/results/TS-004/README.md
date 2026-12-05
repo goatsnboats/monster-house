@@ -2,6 +2,11 @@
 
 > **Status:** Final (trial run 2026-12-04); waits for the owner's decision on Part B · **Date:** 2026-12-04 · **Study:** [TS-004](../../TS-004-lip-lights.md) (Part B, §2.1) · **Decision:** [ADR 0005](../../../decisions/0005-hue-glow-mouth.md) (Proposed) · **TBD:** [TBD-040](../../../TBD.md)
 
+> **🔊 The MP4 clips have sound** (added 2026-12-04): the line is spoken by a
+> computer voice (local-llm's Piper service, its default voice), in two versions:
+> natural, and about 4 semitones lower. Turn your phone's sound on. The GIFs are silent
+> previews. The voice is a stand-in: the monster's real voice isn't chosen yet (TBD-011).
+
 This report backs up TS-004 Part B: should the Hue porch bulb be an interim "glow mouth"
 until the LED lips exist (Stage 4)? It is a look question, so the evidence is mostly
 clips to watch. Everything here can be regenerated from
@@ -12,7 +17,7 @@ clips to watch. Everything here can be regenerated from
 
 The same voice line, "Hi there! Ooh, I love your costume!", played on the house preview
 in four looks over the same 11 seconds: asleep (0–3 s), waking (3–4 s), the line
-(4–7.2 s), listening (7.2–11 s).
+(4–6.3 s), listening (6.3–11 s).
 
 **What to watch for (the owner's call):**
 1. Do the **LED lips** read as a talking mouth from the street? Straight or curved?
@@ -21,11 +26,11 @@ in four looks over the same 11 seconds: asleep (0–3 s), waking (3–4 s), the 
 3. Is a Hue glow mouth worth having **until Stage 4**, next to the eyes?
 
 **What the trial found:**
-- **The LED lips can show every mouth shape in the line** (measured, in the model): the
-  line changes shape 7.2 times a second, and the shortest shape lasts 60 ms, longer than
-  one 50 ms lip frame.
+- **The LED lips show nearly every mouth shape in the line** (measured, in the model):
+  the voice changes shape 9.5 times a second; at one lip frame every 50 ms, 21 of the 22
+  shapes appear, and the one missed is a 30 ms in-between shape, as in any 50 ms sequence.
 - **The Hue bulb can't show mouth shapes at all**, only how open the mouth is, and only
-  10 changes a second: 6 of the line's 23 shapes are over before the next command could
+  10 changes a second: 13 of the line's 22 shapes are over before the next command could
   be sent (measured, in the model). What it can show is a pulse per syllable or two
   (follow) or "it's talking now" (steady).
 - **What each Hue style needs** (judgment): *steady* needs only "a clip is playing", which
@@ -34,29 +39,34 @@ in four looks over the same 11 seconds: asleep (0–3 s), waking (3–4 s), the 
 
 ## The clips
 
-Each clip is 11 s, 30 frames a second, silent (there are no recordings yet). The MP4s are
-small and play on a phone; the GIFs below show inline. The label at the bottom-left of
+Each clip is 11 s, 30 frames a second. The voice starts at 4 s, when FPP would start the
+clip. Each comes with the natural voice and the lower voice; the player on this page
+plays the natural one, and the links open either. The label at the bottom-left of
 each panel says what the lips or bulb are doing; the bar at the bottom shows the scene.
 
 ### 1. LED lips, straight and curved
 
-[01-led-lips.mp4](clips/01-led-lips.mp4) (0.4 MB)
+<video controls playsinline preload="metadata" src="clips/01-led-lips.mp4" width="100%"></video>
+
+With sound: [natural voice](clips/01-led-lips.mp4) · [lower voice](clips/01-led-lips-lower.mp4) (MP4, under 1 MB). Silent preview:
 
 ![LED lips: straight (left), curved smile (right)](clips/01-led-lips.gif)
 
 - **Asleep:** both whole lips breathe slowly in the theme purple: WLED's own effect, since
   FPP isn't streaming (MTH-001).
 - **Talking:** the lips switch to FPP's frames: each mouth shape from architecture §5 in
-  turn, one frame every 50 ms. Watch "Ooh" (short bright center, at about 5 s) against
+  turn, one frame every 50 ms. Watch "Ooh" (short bright center, at about 4.9 s) against
   "Hi" and "I" (both lips full width).
 - **After the line:** the lips hold the closed `rest` shape (center third, dim) for
-  WLED's 2 s timeout, then go back to breathing at about 9.2 s.
+  WLED's 2 s timeout, then go back to breathing at about 8.3 s.
 - **Curved:** Step 5's "both lips curved" mouth. The shapes are the same; only the strips
   bend.
 
 ### 2. Hue glow mouth, two styles
 
-[02-hue-glow.mp4](clips/02-hue-glow.mp4) (0.5 MB)
+<video controls playsinline preload="metadata" src="clips/02-hue-glow.mp4" width="100%"></video>
+
+With sound: [natural voice](clips/02-hue-glow.mp4) · [lower voice](clips/02-hue-glow-lower.mp4) (MP4, under 1 MB). Silent preview:
 
 ![Hue glow: follows the voice (left), steady while talking (right)](clips/02-hue-glow.gif)
 
@@ -70,7 +80,9 @@ No LED lips: only the porch sconce right of the door, which is the Hue bulb.
 
 ### 3. All four together
 
-[03-all-four.mp4](clips/03-all-four.mp4) (0.8 MB)
+<video controls playsinline preload="metadata" src="clips/03-all-four.mp4" width="100%"></video>
+
+With sound: [natural voice](clips/03-all-four.mp4) · [lower voice](clips/03-all-four-lower.mp4) (MP4, under 1 MB). Silent preview:
 
 ![All four looks](clips/03-all-four.gif)
 
@@ -84,10 +96,16 @@ lips (bottom two). `rest`, `MBP`, `E`, `AI` and `O` are architecture §5's; `U`,
 
 ## Method
 
+- **The voice:** the line spoken by Piper 2.5.4, local-llm's text-to-speech service on
+  this machine (`127.0.0.1:10200`, documented for local clients in local-llm's
+  `docs/clients.md`), in its default voice; nothing was downloaded or changed there. The
+  lower copy is pitched down by a factor of 0.8 (about 4 semitones) and sped back up, so
+  it has the same timing (ffmpeg `asetrate`, `atempo`). Files in [`audio/`](audio/).
 - **The lip track: a timed list of mouth shapes, not a clip's loudness.** There are no
-  voice recordings yet (Step 7). The real lips will be driven by xLights, which breaks a
+  recordings of the monster yet (Step 7). The real lips will be driven by xLights, which breaks a
   line into mouth shapes from its text (Preston Blair set) and exports one frame every
-  50 ms; a hand-timed list of the same shapes is the nearest stand-in. A loudness curve
+  50 ms; a list of the same shapes, timed by hand to the computer voice's loudness (the words
+and pauses are easy to see in it), is the nearest stand-in. A loudness curve
   couldn't tell O from E, so it couldn't show the mouth-shape table. The Hue look uses
   the same list, reduced to one number per shape (how open the mouth is), smoothed like a
   loudness meter.
@@ -115,7 +133,7 @@ Tagged as in the study. E1–E10 are the study's; E11–E15 are new.
 |---|---|---|---|
 | E11 | Signify's guidance, quoted from its developer pages: "stay at roughly 10 commands per second to the /lights resource with a 100ms gap between each API call. For /groups commands you should keep to a maximum of 1 per second" | documented (Signify's text, quoted on a community forum; Signify's own page needs a developer login, checked 2026-12-04) | [openHAB forum, 2018-12-09, quoting Hue System Performance](https://community.openhab.org/t/hue-lights-misbehaving/59156/9) |
 | E12 | Average latency through the bridge: 55 ms for a brightness change, 95 ms for brightness and color, 125 ms for brightness, color and on | documented (same quoted block, from the same Signify page) | same |
-| E13 | The line changes mouth shape 7.2 times a second (23 shapes in 3.2 s); the shortest lasts 60 ms, the median 120 ms. LED lips at one frame every 50 ms show all 23; 6 of them are shorter than the Hue's 100 ms between commands | measured (trial model; the timing is a hand-timed line, not a recording) | [`results.json`](results.json) |
+| E13 | The line (Piper, 2.32 s) changes mouth shape 9.5 times a second (22 shapes); the shortest lasts 30 ms, the median 70 ms. LED lips at one frame every 50 ms show 21 of the 22 (a 30 ms `etc` falls between frames); 13 are shorter than the Hue's 100 ms between commands. (First run, with a slower hand-timed line of 3.2 s: 7.2 a second, all 23 shown, 6 shorter than 100 ms) | measured (trial model; shapes hand-timed to a computer voice) | [`results.json`](results.json) |
 | E14 | The Hue "follow" style sends 32 commands during the line, 45–100 %; "steady" sends the same 32 at 90 % (the model re-sends every 0.1 s; a real sender would send one) | measured (trial model) | [`logs/`](logs/) |
 | E15 | The porch sconce is purple in the photo, so the Hue bulb is a color bulb | judgment (from `docs/reference/house-front.jpg`) | |
 
@@ -124,9 +142,9 @@ Tagged as in the study. E1–E10 are the study's; E11–E15 are new.
 - **A picture, not the porch.** The glow is painted on a photo: a real bulb in its
   fixture, from the street, may look brighter or dimmer, and its light on the porch
   ceiling and floor isn't modelled. The LED lips are the layout's guessed positions.
-- **No sound.** Whether the glow "reads as talking" depends a lot on hearing the voice
-  at the same moment. Watch with that in mind, or try it live at the desktop
-  ([Reproduce](#reproduce)) with a line read aloud.
+- **A computer voice, not the monster's.** The voice is Piper's default narrator, natural
+  or lowered; the real voice (TBD-011) will be livelier and its lines longer. The mouth
+  shapes were timed to it by hand, not by xLights. The live window is still silent.
 - **No bridge was used.** The rate and latency are Signify's published figures (E11,
   E12) in a model, not measured on the owner's bridge. The bridge's busier with other
   apps and automations sending to it.
@@ -141,20 +159,23 @@ Tagged as in the study. E1–E10 are the study's; E11–E15 are new.
 From the repository root:
 
 ```bash
+.venv/bin/python trials/ts-004-lip-lights/voice.py                    # the voice line from local-llm's Piper (needs it running)
 .venv/bin/python trials/ts-004-lip-lights/trial.py clips              # GPU; or add --software
 .venv/bin/python trials/ts-004-lip-lights/trial.py live               # a window: v next look, Space replay, Esc quit
 .venv/bin/python -m pytest trials/ts-004-lip-lights                   # the trial's 7 tests
 ```
 
-`clips` writes `clips/`, `figures/`, `logs/` and `results.json` here; it needs `ffmpeg`.
+`voice.py` writes `audio/`; `clips` writes `clips/`, `figures/`, `logs/` and `results.json`
+here. Both need `ffmpeg`. If the mouth-shape timings change, `lip_track.py` has them.
 
 ## Figure index
 
 | File | What |
 |---|---|
-| `clips/01-led-lips.mp4`, `.gif` | LED lips, straight and curved |
-| `clips/02-hue-glow.mp4`, `.gif` | Hue glow, follows the voice and steady |
-| `clips/03-all-four.mp4`, `.gif` | All four |
+| `clips/01-led-lips.mp4`, `-lower.mp4`, `.gif` | LED lips, straight and curved (natural voice, lower voice, silent preview) |
+| `clips/02-hue-glow.mp4`, `-lower.mp4`, `.gif` | Hue glow, follows the voice and steady |
+| `clips/03-all-four.mp4`, `-lower.mp4`, `.gif` | All four |
+| `audio/line-natural.wav`, `line-lower.wav`, `voice.json` | The voice line, and how it was made |
 | `figures/01-mouth-shapes.png` | The ten mouth shapes, straight and curved |
 | `figures/0N-*-still.png` | One frame of each clip at 5.9 s (mid-line) |
 | `logs/hue-*-commands.csv` | Every command the Hue model sends: when, when it arrives, from and to |
@@ -163,4 +184,5 @@ From the repository root:
 ## Sources
 
 - [openHAB forum: Hue lights misbehaving, post 9](https://community.openhab.org/t/hue-lights-misbehaving/59156/9) (2018-12-09, quoting Signify's [Hue System Performance](https://developers.meethue.com/develop/application-design-guidance/hue-system-performance/), login required), checked 2026-12-04.
+- local-llm's `docs/clients.md` (its speech services, for clients on this machine), read 2026-12-04.
 - TS-004 §5, E1 (WLED's timeout) and E8 (the Hue rates first found).

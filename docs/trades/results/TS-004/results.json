@@ -3,7 +3,16 @@
   "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
   "clips": [
     {
-      "clip": "01-led-lips.mp4",
+      "clips": {
+        "natural": {
+          "file": "01-led-lips.mp4",
+          "bytes": 398447
+        },
+        "lower": {
+          "file": "01-led-lips-lower.mp4",
+          "bytes": 397906
+        }
+      },
       "gif": "01-led-lips.gif",
       "size_px": [
         1080,
@@ -11,11 +20,19 @@
       ],
       "frames": 330,
       "fps": 30,
-      "mp4_bytes": 394414,
-      "gif_bytes": 868797
+      "gif_bytes": 915104
     },
     {
-      "clip": "02-hue-glow.mp4",
+      "clips": {
+        "natural": {
+          "file": "02-hue-glow.mp4",
+          "bytes": 518028
+        },
+        "lower": {
+          "file": "02-hue-glow-lower.mp4",
+          "bytes": 517487
+        }
+      },
       "gif": "02-hue-glow.gif",
       "size_px": [
         1080,
@@ -23,11 +40,19 @@
       ],
       "frames": 330,
       "fps": 30,
-      "mp4_bytes": 467945,
-      "gif_bytes": 1491220
+      "gif_bytes": 1495284
     },
     {
-      "clip": "03-all-four.mp4",
+      "clips": {
+        "natural": {
+          "file": "03-all-four.mp4",
+          "bytes": 867399
+        },
+        "lower": {
+          "file": "03-all-four-lower.mp4",
+          "bytes": 866858
+        }
+      },
       "gif": "03-all-four.gif",
       "size_px": [
         1080,
@@ -35,36 +60,38 @@
       ],
       "frames": 330,
       "fps": 30,
-      "mp4_bytes": 842069,
-      "gif_bytes": 2244211
+      "gif_bytes": 2298720
     }
   ],
   "hue": {
     "follow": {
       "commands_total": 110,
-      "commands_during_line": 31,
+      "commands_during_line": 23,
       "rate_hz": 10.0,
       "latency_s": 0.06,
       "transition_s": 0.1
     },
     "steady": {
       "commands_total": 110,
-      "commands_during_line": 31,
+      "commands_during_line": 23,
       "rate_hz": 10.0,
       "latency_s": 0.06,
       "transition_s": 0.1
     },
     "line": {
       "text": "Hi there! Ooh, I love your costume!",
-      "seconds": 3.2,
-      "shapes": 23,
-      "shape_changes_per_s": 7.2,
-      "shortest_shape_s": 0.06,
-      "median_shape_s": 0.12,
+      "seconds": 2.32,
+      "shapes": 22,
+      "shape_changes_per_s": 9.5,
+      "shortest_shape_s": 0.03,
+      "median_shape_s": 0.07,
       "lip_frame_s": 0.05,
       "hue_command_gap_s": 0.1,
-      "shapes_shorter_than_command_gap": 6
+      "shapes_shorter_than_command_gap": 13,
+      "shapes_no_lip_frame_shows": [
+        "etc at 1.62 s"
+      ]
     }
   },
-  "render_seconds": 32.4
+  "render_seconds": 33.2
 }

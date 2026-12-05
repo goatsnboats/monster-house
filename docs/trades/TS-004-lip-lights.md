@@ -145,8 +145,8 @@ Checked 2026-11-30. Prices are retail listings found that day, not quotes.
 | E10 | Lip sync over Wi-Fi: no measurement yet. WLED and ESPixelStick receive over Wi-Fi; the F16V5 over wired Ethernet. SYS-022's window (45 ms late, 125 ms early) is wide next to a 25-50 ms frame | judgment; measured in Stage 4 (VE-401) |  |
 | E11 | Signify's guidance, quoted from its developer pages: "roughly 10 commands per second to the /lights resource with a 100ms gap between each API call", groups 1 a second. Confirms E8's normal-API figures | documented (quoted on a forum; Signify's page needs a developer login, checked 2026-12-04) | [openHAB forum, quoting Hue System Performance](https://community.openhab.org/t/hue-lights-misbehaving/59156/9) |
 | E12 | Bridge latency, from the same Signify page: 55 ms average for a brightness change, 95 ms with color, 125 ms with color and on | documented (same) | same |
-| E13 | The trial's line changes mouth shape 7.2 times a second; the shortest shape is 60 ms. LED lips at 50 ms frames show all 23 shapes; 6 are shorter than the Hue's 100 ms between commands, and one bulb can't show a shape anyway, only how open the mouth is | measured (trial model, hand-timed line) | [lip trial](results/TS-004/README.md), `results.json` |
-| E14 | The four looks on the house preview, as clips to watch on a phone | measured (trial) | [lip trial clips](results/TS-004/README.md#the-clips) |
+| E13 | The trial's line, spoken by a computer voice (2.32 s), changes mouth shape 9.5 times a second; the shortest shape is 30 ms. LED lips at 50 ms frames show 21 of the 22 shapes; 13 are shorter than the Hue's 100 ms between commands, and one bulb can't show a shape anyway, only how open the mouth is | measured (trial model, shapes hand-timed to the voice) | [lip trial](results/TS-004/README.md), `results.json` |
+| E14 | The four looks on the house preview, as clips with the voice (natural and lowered) to watch on a phone | measured (trial) | [lip trial clips](results/TS-004/README.md#the-clips) |
 | E15 | The porch sconce is purple in the photo: the Hue bulb is a color bulb | judgment (from the photo) | `docs/reference/house-front.jpg` |
 
 ## 6. Scores
@@ -215,8 +215,8 @@ only what the brain already knows (a clip is playing, ICD-003), so it is a few l
 small sender, and it is thrown away cheaply at Stage 4. B2's extra liveliness needs each
 clip's loudness or lip track fed to the sender, work that the LED lips make redundant a
 stage later. **Whether either beats B0 (no interim) is the look question**: does the glow
-read as the monster talking, with the eyes, from the street? Claude can't judge that from
-silent clips.
+read as the monster talking, with the eyes, from the street? Claude can't judge that; the
+clips have the voice since 2026-12-04 (a computer stand-in), so the owner can.
 
 Main risks (judgment): the porch light is also the household's porch light, so Hue app
 schedules or other automations would fight the sender during show hours; if the sender

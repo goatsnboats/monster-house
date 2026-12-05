@@ -4,7 +4,8 @@ Throwaway trial code (trade-study skill): nothing outside trials/ts-004-lip-ligh
 imports it.
 
 Where the track comes from: a hand-timed phoneme list, not a clip's loudness. There are
-no voice recordings yet (Step 7), and the real lips will be driven the same way: xLights
+no voice recordings yet (Step 7), so the line is spoken by a text-to-speech voice
+(voice.py) and the shapes are timed to it. The real lips will be driven the same way: xLights
 breaks a line into mouth shapes from its text (architecture §5, "How talking works"),
 using the Preston Blair set (AI, E, O, U, etc, FV, L, MBP, WQ, rest). A timed list of
 those shapes is the closest stand-in for an xLights lip sequence; a loudness curve
@@ -20,18 +21,21 @@ from dataclasses import dataclass
 LINE_TEXT = "Hi there! Ooh, I love your costume!"
 
 # (start, shape) in seconds from the start of the line; each shape holds until the next.
-# Timed by hand at an ordinary speaking pace; the words are in the comments.
+# Timed by hand (2026-12-04) to the line as local-llm's Piper service speaks it in its
+# default voice (voice.py; docs/trades/results/TS-004/audio/line-natural.wav), from the
+# recording's loudness: "Hi there!" 0.05-0.53 s, a pause, "Ooh, I" 0.85-1.28 s, "love"
+# 1.32-1.49 s, "your costume!" 1.54-2.14 s. The lowered copy has the same timing.
 LINE: list[tuple[float, str]] = [
-    (0.00, "etc"), (0.06, "AI"),                                   # Hi
-    (0.30, "etc"), (0.38, "E"), (0.52, "etc"), (0.62, "rest"),    # there!
-    (0.95, "O"), (1.08, "U"), (1.35, "rest"),                     # Ooh,
-    (1.45, "AI"),                                                 # I
-    (1.62, "L"), (1.72, "AI"), (1.86, "FV"),                      # love
-    (1.98, "etc"), (2.04, "O"), (2.18, "etc"),                    # your
-    (2.26, "etc"), (2.32, "AI"), (2.46, "etc"), (2.56, "etc"),    # cos-
-    (2.62, "U"), (2.82, "MBP"), (2.94, "rest"),                   # -tume!
+    (0.00, "rest"), (0.05, "etc"), (0.10, "AI"),                  # Hi
+    (0.30, "etc"), (0.36, "E"), (0.46, "etc"), (0.53, "rest"),    # there!
+    (0.85, "O"), (0.92, "U"),                                     # Ooh,
+    (1.04, "AI"),                                                 # I
+    (1.30, "L"), (1.36, "AI"), (1.46, "FV"),                      # love
+    (1.52, "etc"), (1.56, "O"), (1.62, "etc"),                    # your
+    (1.65, "AI"), (1.76, "etc"),                                  # cos-
+    (1.82, "etc"), (1.86, "U"), (2.04, "MBP"), (2.12, "rest"),    # -tume!
 ]
-LINE_SECONDS = 3.20
+LINE_SECONDS = 2.32
 
 
 @dataclass(frozen=True)

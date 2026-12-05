@@ -261,6 +261,7 @@ def make_clip(name: str, panels: list[str], cols: int, ctx, view, layout, window
     n_frames = round(track.SCENE_SECONDS * fps)
     first = None
     out = RESULTS / "clips" / f"{name}.mp4"
+    silent = out.with_name(f"{name}-silent.mp4")
     out.parent.mkdir(parents=True, exist_ok=True)
     proc = None
     for i in range(n_frames):
@@ -288,7 +289,7 @@ def make_clip(name: str, panels: list[str], cols: int, ctx, view, layout, window
             proc = subprocess.Popen(
                 ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{first[0]}x{first[1]}",
                  "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23",
-                 "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+                 "-movflags", "+faststart", str(silent)], stdin=subprocess.PIPE)
         proc.stdin.write(pygame.image.tobytes(sheet, "RGB"))
         if i == round(5.9 * fps):                     # a still mid-line, for the report
             pygame.image.save(sheet, str(RESULTS / "figures" / f"{name}-still.png"))
@@ -296,13 +297,30 @@ def make_clip(name: str, panels: list[str], cols: int, ctx, view, layout, window
     if proc.wait() != 0:
         raise SystemExit(f"ffmpeg failed for {out}")
     gif = out.with_suffix(".gif")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out), "-vf",
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-vf",
                     "fps=12,scale=540:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4",
                     str(gif)], check=True)
     for pv in previews:
         pv.target.release()
-    return {"clip": out.name, "gif": gif.name, "size_px": list(first), "frames": n_frames, "fps": fps,
-            "mp4_bytes": out.stat().st_size, "gif_bytes": gif.stat().st_size}
+    clips = {}
+    for voice, suffix in (("natural", ""), ("lower", "-lower")):
+        wav = RESULTS / "audio" / f"line-{voice}.wav"
+        if not wav.exists():
+            raise SystemExit(f"{wav} is missing: run voice.py first")
+        dest = out.with_name(f"{name}{suffix}.mp4")
+        add_voice(silent, wav, dest)
+        clips[voice] = {"file": dest.name, "bytes": dest.stat().st_size}
+    silent.unlink()
+    return {"clips": clips, "gif": gif.name, "size_px": list(first), "frames": n_frames, "fps": fps,
+            "gif_bytes": gif.stat().st_size}
+
+
+def add_voice(video: Path, wav: Path, out: Path) -> None:
+    """The silent clip with the voice line starting at LINE_AT, as FPP would start it."""
+    ms = round(track.LINE_AT * 1000)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(video), "-i", str(wav), "-filter_complex",
+                    f"[1:a]adelay={ms}:all=1,apad[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
 
 
 def shape_figure(ctx, view, layout, windows, theme, scale: float, font) -> None:
@@ -353,12 +371,15 @@ def hue_log() -> dict:
     period = 1 / looks.HueBulb().rate_hz
     short = [n for a, b, n in shapes if b - a < period - 1e-9]       # over before the next command could go
     lens = [b - a for a, b, _ in shapes]
+    frame_starts = [k * track.FRAME_S for k in range(round(track.LINE_SECONDS / track.FRAME_S))]
+    unseen = [(a, n) for a, b, n in shapes if not any(a - 1e-9 <= f < b - 1e-9 for f in frame_starts)]
     out["line"] = {"text": track.LINE_TEXT, "seconds": track.LINE_SECONDS, "shapes": len(shapes),
                    "shape_changes_per_s": round(len(shapes) / track.LINE_SECONDS, 1),
                    "shortest_shape_s": round(min(lens), 3), "median_shape_s": round(sorted(lens)[len(lens) // 2], 3),
                    "lip_frame_s": track.FRAME_S,
                    "hue_command_gap_s": period,
-                   "shapes_shorter_than_command_gap": len(short)}
+                   "shapes_shorter_than_command_gap": len(short),
+                   "shapes_no_lip_frame_shows": [f"{n} at {a:.2f} s" for a, n in unseen]}
     return out
 
 

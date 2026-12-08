@@ -1,6 +1,6 @@
 # TS-004 — Lip lights: what makes the mouth, and what drives it
 
-> **Status:** Part A decided (owner, 2026-12-04, in session); Part B `Recommended` (lip trial run 2026-12-04; owner decides by watching) · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** [0004](../decisions/0004-lip-controller.md) (Part A, Accepted), [0005](../decisions/0005-hue-glow-mouth.md) (Part B, Proposed) · **Results:** [lip trial](results/TS-004/README.md) · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
+> **Status:** Part A decided (owner, 2026-12-04, in session); Part B decided (owner, 2026-12-07, in session): no interim glow mouth to start · **Date:** 2026-11-30 · **Decides:** the lip-light controller for the LED lips (Stage 4), and whether the Hue porch bulb serves as an interim "glow mouth" before then · **TBD:** [TBD-040](../TBD.md) · **ADR:** [0004](../decisions/0004-lip-controller.md) (Part A, Accepted), [0005](../decisions/0005-hue-glow-mouth.md) (Part B, Accepted) · **Results:** [lip trial](results/TS-004/README.md) · **Affects:** MTH-001 to MTH-006, SYS-021, SYS-022, ICD-006, ICD-009, architecture §5 (mouth) and §3a (FPP), Stage 4, TBD-027, TBD-035, a lip simulator (SIM)
 
 Status moves through `Framing` → `Awaiting weights` (Stop 1) → `Evaluating` →
 `Recommended` (Stop 2) → `Decided (owner, YYYY-MM-DD, <where>)`.
@@ -239,9 +239,12 @@ Decided by the owner on 2026-12-04, in session: "I think I like a1 with the outd
 board", choosing the fused, outdoor-made board over the Gledopto, which scored 5 points
 higher at the owner's weights. The scores alone didn't separate them (§7).
 
-**Part B (the Hue glow mouth): not decided.** The lip trial ran on 2026-12-04
-([results](results/TS-004/README.md)); [ADR 0005](../decisions/0005-hue-glow-mouth.md) is
-drafted as Proposed for the owner's decision.
+**Part B: B0, no interim glow mouth to start** ([ADR 0005](../decisions/0005-hue-glow-mouth.md)).
+Decided by the owner on 2026-12-07, in session, after watching the lip trial's clips
+([results](results/TS-004/README.md)): "B0 to start (maybe add more complexities later)".
+Claude had leaned to B1 (steady glow) if there was to be an interim at all; B1 and B2
+stay possible later, as a new decision (§8 lists what each needs). Part B was not
+scored: a look question, decided by watching (§4).
 
 ## Links
 

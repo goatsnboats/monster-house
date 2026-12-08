@@ -1,6 +1,6 @@
 # TS-004 results report — the lip trial: LED lips or a Hue glow mouth
 
-> **Status:** Final (trial run 2026-12-04); waits for the owner's decision on Part B · **Date:** 2026-12-04 · **Study:** [TS-004](../../TS-004-lip-lights.md) (Part B, §2.1) · **Decision:** [ADR 0005](../../../decisions/0005-hue-glow-mouth.md) (Proposed) · **TBD:** [TBD-040](../../../TBD.md)
+> **Status:** Final (trial run 2026-12-04); the owner chose B0, no interim, on 2026-12-07 · **Date:** 2026-12-04 · **Study:** [TS-004](../../TS-004-lip-lights.md) (Part B, §2.1) · **Decision:** [ADR 0005](../../../decisions/0005-hue-glow-mouth.md) (Accepted 2026-12-07: no interim glow mouth to start) · **TBD:** [TBD-040](../../../TBD.md)
 
 > **🔊 The MP4 clips have sound** (added 2026-12-04): the line is spoken by a
 > computer voice (local-llm's Piper service, its default voice), in two versions:

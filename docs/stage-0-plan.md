@@ -82,8 +82,8 @@ _Starting values (owner, 2026-11-24), all in `themes/halloween/settings.yaml` to
 **Done when:** pressing a button on a phone changes the monster within half a second.
 
 ## Step 7 — Content (owner, in parallel)
-- [ ] Monster's name.
-- [ ] Eye art direction: colors, iris style, outline weight.
+- [ ] Monster's name. Not decided; the house may have no name (owner, 2026-12-07, TBD-011).
+- [x] Eye art direction: colors, iris style, outline weight. The sketch's look, unchanged: purple iris and lids, flat iris with a thin ring, medium outline (owner, 2026-12-07; [results](results/stage-0-step-7/README.md#2-eye-art-direction)).
 - [ ] Rough voice lines recorded on a phone (yawn, 5 greetings, 5 comments, 2 goodbyes, costume compliments, burp), dropped into `themes/halloween/audio/`.
 
 ## Step 8 — Ready for the Pi (February)

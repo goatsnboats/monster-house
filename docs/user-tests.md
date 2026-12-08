@@ -107,7 +107,9 @@ command in its own terminal. UT-003's setup covers UT-002.
 - **Decide** (tell Claude, or set them in `config/site.yaml` and the theme):
   - lopsided or matched eyes (`m` cycles the four modes);
   - eye size within each window;
-  - iris color (`c`), and whether the lids' purple suits it;
+  - ~~iris color (`c`), and whether the lids' purple suits it~~: decided 2026-12-07 in
+    [Step 7](results/stage-0-step-7/README.md#2-eye-art-direction), purple iris and
+    the sketch's purple lids;
   - whether the iris is big enough in the "fills its window" mode (made about 1.25×
     bigger on 2026-11-26);
   - the window panes over the eye (`p`), and the mouth's shape: flat or curved lips

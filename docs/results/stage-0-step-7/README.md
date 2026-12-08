@@ -55,7 +55,17 @@ The same, larger:
 From the street, at the house picture's size, the iris style hardly shows; the color and
 the outline do.
 
-**Chosen:** _waiting for the owner._
+**Chosen (owner, 2026-12-07): the sketch's look, unchanged.**
+
+| | Choice |
+|---|---|
+| Iris color | Purple `#7a55e0` (today's; `themes/halloween/settings.yaml`) |
+| Lids and iris ring | The sketch's fixed purples (`#4b2f86`, `#3b2a7a`), not tinted from the iris |
+| Iris style | A: flat with a thin ring |
+| Outline weight | Medium, as sketched |
+
+Nothing in the renderer or the theme changes. This answers UT-004's iris-color and lid
+questions; its layout and size questions stay open there.
 
 ## 3. Voice lines
 

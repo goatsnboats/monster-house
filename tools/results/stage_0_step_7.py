@@ -99,13 +99,14 @@ def with_shader(src: str):
     return tmp, mock.patch.object(eyes.render, "SHADER_DIR", Path(tmp.name))
 
 
-def close_up(src: str, iris: str, software: bool, expression: str = "neutral") -> pygame.Surface:
+def close_up(src: str, iris: str, software: bool, expression: str = "neutral",
+             size: tuple[int, int] = CLOSE) -> pygame.Surface:
     theme = dataclasses.replace(load_theme("halloween"), iris_color=hex_color(iris))
     window = Window((0.0, 0.0, 0.0), (0.6, 0.8), 0, False, (0.5, 0.5), 0.94, 1.0, "oval")
     tmp, patch = with_shader(src)
     with tmp, patch:
-        ctx, fbo = offscreen(CLOSE, software=software)
-        r = EyeRenderer(ctx, CLOSE, window, theme, projector=False, target=fbo)
+        ctx, fbo = offscreen(size, software=software)
+        r = EyeRenderer(ctx, size, window, theme, projector=False, target=fbo)
         state = EyeState((0.0, 2.0, 0.0), (1e6, 1e6), theme.blink_ms)
         state.look_at((0.6, 4.0, 1.0))
         state.set_expression(expression, ms=0)
@@ -115,7 +116,7 @@ def close_up(src: str, iris: str, software: bool, expression: str = "neutral") -
             frame = state.update(1 / 60)
             state.heard_from_brain()
         r.draw(frame)
-        img = pygame.image.frombytes(r.read_rgba(), CLOSE, "RGBA").copy()
+        img = pygame.image.frombytes(r.read_rgba(), size, "RGBA").copy()
         ctx.release()
     return img
 
@@ -181,6 +182,9 @@ def main(argv=None) -> int:
           args.software, ("neutral", "happy"))
     sheet("03-iris-styles.png", "Iris styles (purple)",
           [(label, patched(ch), purple) for label, ch in IRIS_STYLES], args.software, ("neutral", "happy"))
+    big = [(label, close_up(patched(ch), purple, args.software, e, (480, 640)))
+           for e in ("neutral", "happy") for label, ch in IRIS_STYLES]
+    grid([big[:5], big[5:]], OUT / "03b-iris-styles-large.png", "Iris styles, close up (purple)")
     sheet("04-outline-weight.png", "Outline weight: around the white and on the lid edges",
           [(label, patched(ch), purple) for label, ch in OUTLINES], args.software, ("neutral", "happy"))
     return 0

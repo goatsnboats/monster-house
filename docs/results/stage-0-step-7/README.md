@@ -44,6 +44,10 @@ copy of the shader for that picture only. Made with
 
 ![Iris styles](figures/03-iris-styles.png)
 
+The same, larger:
+
+![Iris styles, close up](figures/03b-iris-styles-large.png)
+
 **Outline weight** (around the white and on the lid edges):
 
 ![Outline weights](figures/04-outline-weight.png)

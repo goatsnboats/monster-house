@@ -24,7 +24,34 @@ Offered, in case a name comes later:
 
 ## 2. Eye art direction
 
-_Next._
+Options side by side, for the owner to choose (UT-004 asks the same about the iris color
+and the lids' purple). Every picture is the real eye renderer: a close-up of one eye
+(looking, then happy, which shows the lids), and both windows on the house at the
+preview's darkest dusk in today's layout (each eye fills its window). Options the theme
+can't set yet (lid and ring colors, iris style, outline weight) were tried on a patched
+copy of the shader for that picture only. Made with
+`.venv/bin/python -m tools.results.stage_0_step_7 --software`.
+
+**Iris colors, with the sketch's purple lids and ring (today):**
+
+![Iris colors with purple lids](figures/01-iris-colors.png)
+
+**Iris colors, with the lids and ring a darker shade of the iris:**
+
+![Iris colors with matched lids](figures/02-iris-colors-matched.png)
+
+**Iris styles:**
+
+![Iris styles](figures/03-iris-styles.png)
+
+**Outline weight** (around the white and on the lid edges):
+
+![Outline weights](figures/04-outline-weight.png)
+
+From the street, at the house picture's size, the iris style hardly shows; the color and
+the outline do.
+
+**Chosen:** _waiting for the owner._
 
 ## 3. Voice lines
 

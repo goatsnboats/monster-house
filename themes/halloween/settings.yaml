@@ -20,7 +20,7 @@ timing:
 clips:
   wake: [yawn_01]
   greet: [greet_01, greet_02, greet_03, greet_04, greet_05]
-  comment: [comment_01, comment_02, comment_03, giggle_01]
+  comment: [comment_01, comment_02, comment_03, comment_04, comment_05, giggle_01]   # 5 comments + giggle (owner, 2026-12-11)
   bye: [bye_01, bye_02]
   costume: [costume_01, costume_02]
   burp: [burp_01]

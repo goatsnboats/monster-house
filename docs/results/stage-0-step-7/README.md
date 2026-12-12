@@ -69,4 +69,66 @@ questions; its layout and size questions stay open there.
 
 ## 3. Voice lines
 
-_After the eye art._
+**Lines: the first draft, approved as a first draft (owner, 2026-12-07)**, to change
+after hearing them out loud. The script is `themes/halloween/lines.yaml`: no component
+reads it; `tools/voice` makes stand-ins from it and checks that every clip in the pools
+has a line. No line uses a name (TBD-011).
+
+**Comment pool: 5 comments and the giggle (owner, 2026-12-07).** `comment_04` and
+`comment_05` were added to `themes/halloween/settings.yaml`; the owner picked their words
+from four.
+
+**Stand-ins: Piper, lowered (owner, 2026-12-07).** Until the owner's phone recordings
+arrive, every clip is local-llm's Piper text-to-speech (127.0.0.1:10200, its default
+voice, no voice named so nothing was downloaded), lowered about 4 semitones like TS-004's
+trial. The yawn, giggle, burp and snore are spoken approximations (the `say:` text in
+`lines.yaml`), not real sounds. `themes/halloween/audio/sources.yaml` records where each
+clip came from; a stand-in never replaces the owner's recording.
+
+**Audio format (a technical call, within ICD-005's "48 kHz, the same loudness"):** WAV,
+48 kHz, mono, 16-bit, silence trimmed from both ends, -18 LUFS integrated with peaks under
+-1.5 dBTP (ffmpeg's two-pass `loudnorm`, one steady gain per clip). -16 LUFS left the two
+peakiest short clips 1.5 LU quiet, because the peak limit stopped them; at -18 every
+clip lands within 0.1 LU. How loud the show is stays with FPP's volume cap and the amp
+(TBD-026).
+
+**The fake FPP plays each clip for its length.** `tools/results/stage_0_step_7_voice.py`
+times every clip two ways: on a pretend clock (within 10 ms of the WAV, all 18), and live,
+with `sim.fake_fpp` running as its own program and each start sent over MQTT the way the
+brain sends it, timed from the start to "idle" (50-100 ms longer than the WAV: the fake
+FPP's 50 ms loop plus the MQTT round trips; all within 0.15 s). Numbers in
+<a href="results/stage-0-step-7/clip-lengths.json">clip-lengths.json</a>. The players below are
+64 kb/s MP3 copies for the docs site; the show plays the WAVs.
+
+| Clip | Pool | Line (to record) | Stand-in | Length (s) | Fake FPP, live (s) |
+|---|---|---|---|---|---|
+| `yawn_01` | wake | [big yawn] ...Mmm? Oh! Somebody's here! | <audio controls preload="none" src="results/stage-0-step-7/audio/yawn_01.mp3"></audio> | 2.75 | 2.81 |
+| `greet_01` | greet | Oh! Hello there! Happy Halloween! | <audio controls preload="none" src="results/stage-0-step-7/audio/greet_01.mp3"></audio> | 2.01 | 2.11 |
+| `greet_02` | greet | Visitors! Hooray! Come on up! | <audio controls preload="none" src="results/stage-0-step-7/audio/greet_02.mp3"></audio> | 2.23 | 2.31 |
+| `greet_03` | greet | Well, hi! I was hoping somebody would come by! | <audio controls preload="none" src="results/stage-0-step-7/audio/greet_03.mp3"></audio> | 2.54 | 2.61 |
+| `greet_04` | greet | Ooh, trick-or-treaters! My favorite! | <audio controls preload="none" src="results/stage-0-step-7/audio/greet_04.mp3"></audio> | 2.27 | 2.36 |
+| `greet_05` | greet | Hey there! Don't mind me, I'm just a house. | <audio controls preload="none" src="results/stage-0-step-7/audio/greet_05.mp3"></audio> | 2.31 | 2.41 |
+| `comment_01` | comment | Psst... the candy's by the door! | <audio controls preload="none" src="results/stage-0-step-7/audio/comment_01.mp3"></audio> | 1.43 | 1.51 |
+| `comment_02` | comment | I'd give you the candy myself, but I don't have any hands! | <audio controls preload="none" src="results/stage-0-step-7/audio/comment_02.mp3"></audio> | 2.97 | 3.06 |
+| `comment_03` | comment | Have you ever seen a house wink? ...Me neither. | <audio controls preload="none" src="results/stage-0-step-7/audio/comment_03.mp3"></audio> | 2.35 | 2.41 |
+| `comment_04` | comment | That's a big candy bag! You must be a pro! | <audio controls preload="none" src="results/stage-0-step-7/audio/comment_04.mp3"></audio> | 2.56 | 2.61 |
+| `comment_05` | comment | Shh... I'm actually a very good hide-and-seek player. | <audio controls preload="none" src="results/stage-0-step-7/audio/comment_05.mp3"></audio> | 3.39 | 3.46 |
+| `giggle_01` | comment | [happy giggle] Hee hee hee! | <audio controls preload="none" src="results/stage-0-step-7/audio/giggle_01.mp3"></audio> | 0.96 | 1.05 |
+| `bye_01` | bye | Bye-bye! Happy Halloween! | <audio controls preload="none" src="results/stage-0-step-7/audio/bye_01.mp3"></audio> | 1.72 | 1.81 |
+| `bye_02` | bye | See you later! Don't eat all your candy at once! | <audio controls preload="none" src="results/stage-0-step-7/audio/bye_02.mp3"></audio> | 2.68 | 2.76 |
+| `costume_01` | costume | Whoa! What a fantastic costume! | <audio controls preload="none" src="results/stage-0-step-7/audio/costume_01.mp3"></audio> | 2.29 | 2.36 |
+| `costume_02` | costume | Ooh, I LOVE your costume! So spooky... in a good way! | <audio controls preload="none" src="results/stage-0-step-7/audio/costume_02.mp3"></audio> | 2.88 | 2.96 |
+| `burp_01` | burp | [burp] ...Oops! Excuse me! Too much candy. | <audio controls preload="none" src="results/stage-0-step-7/audio/burp_01.mp3"></audio> | 3.19 | 3.26 |
+| `snore` | snore | [slow snore... snore... little whistle] (about 3 s) | <audio controls preload="none" src="results/stage-0-step-7/audio/snore.mp3"></audio> | 4.61 | 4.67 |
+
+Run it again with:
+
+```bash
+.venv/bin/python -m tools.voice check                          # every clip: line, file, format, loudness
+.venv/bin/python -m tools.results.stage_0_step_7_voice --live  # clip lengths through the fake FPP (no show running)
+```
+
+**Hear them in a show:** `bin/monster --sound` ([UT-007](../../user-tests.md#ut-007)).
+
+**Next: the owner's recordings.** How they get from the phone to this machine is still
+to be worked out with the owner.

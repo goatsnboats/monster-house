@@ -3,6 +3,10 @@
 - `reqs/`: the requirements traceability checker (ADR 0001). It checks
   `docs/requirements/`, `docs/architecture/components.yaml` and `docs/interfaces/`, and
   regenerates `docs/requirements/trace.md`.
+- `voice/`: a theme's voice clips: Piper stand-ins, phone recordings converted to the
+  theme's audio format, and a check that every clip has its line and file
+  ([README](voice/README.md)).
+- `results/`: the scripts that make each build step's evidence in `docs/results/`.
 
 ## How to run it
 

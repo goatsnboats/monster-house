@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-11",
+  "live": true,
+  "live_tolerance_s": 0.15,
+  "clips": [
+    {
+      "clip": "yawn_01",
+      "wav_s": 2.753,
+      "pretend_s": 2.76,
+      "live_s": 2.811
+    },
+    {
+      "clip": "greet_01",
+      "wav_s": 2.012,
+      "pretend_s": 2.02,
+      "live_s": 2.11
+    },
+    {
+      "clip": "greet_02",
+      "wav_s": 2.225,
+      "pretend_s": 2.23,
+      "live_s": 2.311
+    },
+    {
+      "clip": "greet_03",
+      "wav_s": 2.545,
+      "pretend_s": 2.55,
+      "live_s": 2.612
+    },
+    {
+      "clip": "greet_04",
+      "wav_s": 2.269,
+      "pretend_s": 2.27,
+      "live_s": 2.361
+    },
+    {
+      "clip": "greet_05",
+      "wav_s": 2.311,
+      "pretend_s": 2.32,
+      "live_s": 2.411
+    },
+    {
+      "clip": "comment_01",
+      "wav_s": 1.432,
+      "pretend_s": 1.44,
+      "live_s": 1.508
+    },
+    {
+      "clip": "comment_02",
+      "wav_s": 2.967,
+      "pretend_s": 2.97,
+      "live_s": 3.064
+    },
+    {
+      "clip": "comment_03",
+      "wav_s": 2.347,
+      "pretend_s": 2.35,
+      "live_s": 2.411
+    },
+    {
+      "clip": "comment_04",
+      "wav_s": 2.559,
+      "pretend_s": 2.56,
+      "live_s": 2.612
+    },
+    {
+      "clip": "comment_05",
+      "wav_s": 3.394,
+      "pretend_s": 3.4,
+      "live_s": 3.465
+    },
+    {
+      "clip": "giggle_01",
+      "wav_s": 0.965,
+      "pretend_s": 0.97,
+      "live_s": 1.055
+    },
+    {
+      "clip": "bye_01",
+      "wav_s": 1.722,
+      "pretend_s": 1.73,
+      "live_s": 1.809
+    },
+    {
+      "clip": "bye_02",
+      "wav_s": 2.681,
+      "pretend_s": 2.69,
+      "live_s": 2.762
+    },
+    {
+      "clip": "costume_01",
+      "wav_s": 2.285,
+      "pretend_s": 2.29,
+      "live_s": 2.36
+    },
+    {
+      "clip": "costume_02",
+      "wav_s": 2.881,
+      "pretend_s": 2.89,
+      "live_s": 2.963
+    },
+    {
+      "clip": "burp_01",
+      "wav_s": 3.188,
+      "pretend_s": 3.19,
+      "live_s": 3.264
+    },
+    {
+      "clip": "snore",
+      "wav_s": 4.614,
+      "pretend_s": 4.62,
+      "live_s": 4.67
+    }
+  ]
+}

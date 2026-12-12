@@ -1,6 +1,6 @@
 # User tests
 
-> **Status:** Current · **Updated:** 2026-11-30
+> **Status:** Current · **Updated:** 2026-12-11
 
 Checks that need the owner: watching it run and judging it, at the desktop now, and on
 the real devices (Pis, projectors, radar, lights) from Stage 1. Automated tests and
@@ -37,6 +37,7 @@ Kinds:
 | [UT-004](#ut-004) | desktop | Decide the eyes' look on the house preview | Step 5 | 2026-11-26 | VE-005 | owed |
 | [UT-006](#ut-006) | device | One eye in one window: the first install | Step 8 | 2026-11-30 | VE-101, VE-102, VE-103 | owed: needs a Pi and projector (Stage 1) |
 | [UT-005](#ut-005) | phone | Press the buttons on the real phone | Step 6 | 2026-11-26 | VE-005 | ambiguous: buttons work; on the phone? |
+| [UT-007](#ut-007) | desktop | Hear the voice in a pretend visit | Step 7 | 2026-12-11 | VE-005 | owed |
 
 All four can be done in one sitting at the desktop, with the broker running and each
 command in its own terminal. UT-003's setup covers UT-002.
@@ -150,6 +151,23 @@ Step 8.
   back by itself after a power cut. Measure the frame rate on the Pi (UT-001's question).
 - **Also settles:** whether moderngl builds and runs under kmsdrm on the Pi, and Python
   3.13 (SYS-039).
+- **Result:** _not yet run._
+
+### UT-007
+
+**Hear the voice in a pretend visit**: Step 7's voice lines
+([Step 7 results](results/stage-0-step-7/README.md#3-voice-lines)).
+
+- **Run:** `bin/monster --sound` at the desktop (or `bin/monster --headless --sound` with
+  speakers on this machine), and let a few pretend kids visit; press Great costume and
+  Burp on the phone page.
+- **Listen for:** each clip plays whole and isn't cut off; no clip jumps out louder or
+  quieter than the rest; the wording and the timing feel right (a greeting on arrival, a
+  comment every 10-20 s, a goodbye when they leave, the snore while asleep). The clips
+  are Piper stand-ins until the owner's recordings replace them; judge the words and the
+  rhythm, not the voice.
+- **Pass when:** the owner is happy with the lines (or has listed changes) and no clip is
+  cut off or out of level.
 - **Result:** _not yet run._
 
 ## Done

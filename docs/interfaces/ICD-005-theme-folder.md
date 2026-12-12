@@ -1,6 +1,6 @@
 # ICD-005 — Theme folder
 
-> **Status:** Draft (new keys proposed, owner to confirm) · **Updated:** 2026-11-30 · **Requirements:** THM-001, SHW-027, EYE-016 · **Spec tree:** [N² chart](../requirements/spec-tree.md)
+> **Status:** Draft (new keys proposed, owner to confirm) · **Updated:** 2026-12-11 · **Requirements:** THM-001, SHW-027, EYE-016 · **Spec tree:** [N² chart](../requirements/spec-tree.md)
 
 A theme is a folder that gives the same hardware a holiday personality (architecture §9).
 The brain reads its timings, clip pools and show hours; the eyes read its art and colors;
@@ -107,7 +107,12 @@ files:
     path: themes/{name}/audio/{clip}.wav
     from: theme-format
     to: monster-brain
-    payload_format: 48 kHz audio, normalized to the same loudness (THM-004)
+    payload_format: 48 kHz audio, normalized to the same loudness (THM-004). As made by tools/voice (Step 7) - WAV, mono, 16-bit, silence trimmed, -18 LUFS, peaks under -1.5 dBTP
+  - name: lines
+    path: themes/{name}/lines.yaml
+    from: theme-format
+    to: theme-format
+    payload_format: The words for each clip (line, and an optional say for text-to-speech stand-ins). For people and tools/voice; no component reads it
   - name: sequences
     path: themes/{name}/sequences/{clip}.fseq
     from: theme-format
@@ -124,6 +129,8 @@ files:
 
 - Every clip name in `clips:` has `audio/<clip>.wav` and, from Stage 4,
   `sequences/<clip>.fseq`, and the FPP playlist has the same name (THM-006).
+- Every clip name in `clips:` has a line in `lines.yaml` (Step 7), and
+  `audio/sources.yaml` says whether its audio is a stand-in or a recording.
 - An empty pool means "nothing to say" for that trigger (for example `arrival: []`, eyes
   only).
 - `show_hours` is local time, `["start", "end"]`. The example is architecture §3a's; the

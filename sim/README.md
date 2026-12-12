@@ -71,6 +71,7 @@ slots; a new kid takes the lowest free slot.
 Takes the brain's clip starts and answers as Falcon Player will (ICD-003, SIM-004):
 `playing` and the clip's name, then `idle` when it ends. A clip lasts as long as
 `themes/<theme>/audio/<clip>.wav`, or `--clip-seconds` (3 s) while there's no recording.
+Halloween has a clip for every pool (Step 7: Piper stand-ins for now).
 
 ```bash
 .venv/bin/python -m sim.fake_fpp            # --sound plays the .wav files (paplay or aplay)

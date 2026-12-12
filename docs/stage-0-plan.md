@@ -82,9 +82,9 @@ _Starting values (owner, 2026-11-24), all in `themes/halloween/settings.yaml` to
 **Done when:** pressing a button on a phone changes the monster within half a second.
 
 ## Step 7 — Content (owner, in parallel)
-- [ ] Monster's name.
-- [ ] Eye art direction: colors, iris style, outline weight.
-- [ ] Rough voice lines recorded on a phone (yawn, 5 greetings, 5 comments, 2 goodbyes, costume compliments, burp), dropped into `themes/halloween/audio/`.
+- [ ] Monster's name. Not decided; the house may have no name (owner, 2026-12-07, TBD-011).
+- [x] Eye art direction: colors, iris style, outline weight. The sketch's look, unchanged: purple iris and lids, flat iris with a thin ring, medium outline (owner, 2026-12-07; [results](results/stage-0-step-7/README.md#2-eye-art-direction)).
+- [ ] Rough voice lines recorded on a phone (yawn, 5 greetings, 5 comments, 2 goodbyes, costume compliments, burp), dropped into `themes/halloween/audio/`. Lines drafted and approved, the comment pool now 5 comments + giggle, and Piper stand-ins (lowered) for every clip, checked through the fake FPP (2026-12-11, [results](results/stage-0-step-7/README.md#3-voice-lines), [UT-007](user-tests.md#ut-007)); the owner's recordings still to come.
 
 ## Step 8 — Ready for the Pi (February)
 - [x] A setup script that turns a fresh Raspberry Pi OS Lite (64-bit) install on a Pi 5 (1GB) into an eye pod: dependencies, renderer as a system service, full-screen on KMS/DRM, cursor hidden, starts at boot (`deploy/eye-pod/`, 2026-11-30; dry-run tested, no Pi yet).

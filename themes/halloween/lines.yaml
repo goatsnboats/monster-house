@@ -1,0 +1,43 @@
+# The words for each clip in settings.yaml's pools: the script to record from
+# (Stage 0 Step 7, owner, 2026-12-07 to 2026-12-11). No component reads this file;
+# tools/voice uses it to make stand-ins and to check every clip has a line.
+#
+#   line:  what to record. [Brackets] are sounds, not words.
+#   say:   what the text-to-speech stand-in speaks instead, where the line has sounds
+#          a voice can't make from the words alone.
+#
+# No name in any line: the monster may never get one (TBD-011).
+
+yawn_01:
+  line: "[big yawn] ...Mmm? Oh! Somebody's here!"
+  say: "Aaaaah, hummmm. Mmm? Oh! Somebody's here!"
+
+greet_01: {line: "Oh! Hello there! Happy Halloween!"}
+greet_02: {line: "Visitors! Hooray! Come on up!"}
+greet_03: {line: "Well, hi! I was hoping somebody would come by!"}
+greet_04: {line: "Ooh, trick-or-treaters! My favorite!"}
+greet_05: {line: "Hey there! Don't mind me, I'm just a house."}
+
+comment_01: {line: "Psst... the candy's by the door!"}
+comment_02: {line: "I'd give you the candy myself, but I don't have any hands!"}
+comment_03: {line: "Have you ever seen a house wink? ...Me neither."}
+comment_04: {line: "That's a big candy bag! You must be a pro!"}
+comment_05: {line: "Shh... I'm actually a very good hide-and-seek player."}
+
+giggle_01:
+  line: "[happy giggle] Hee hee hee!"
+  say: "Hee hee hee hee!"
+
+costume_01: {line: "Whoa! What a fantastic costume!"}
+costume_02: {line: "Ooh, I LOVE your costume! So spooky... in a good way!"}
+
+bye_01: {line: "Bye-bye! Happy Halloween!"}
+bye_02: {line: "See you later! Don't eat all your candy at once!"}
+
+burp_01:
+  line: "[burp] ...Oops! Excuse me! Too much candy."
+  say: "Buuurrp! Oops! Excuse me! Too much candy."
+
+snore:
+  line: "[slow snore... snore... little whistle] (about 3 s)"
+  say: "Hhhnnnk. Shhhhoo. Hhhnnnk. Fweee."

@@ -84,6 +84,7 @@
   - [Stage 0, Step 4: the monster brain, first version](/results/stage-0-step-4/README.md)
   - [Stage 0, Step 5: house preview](/results/stage-0-step-5/README.md)
   - [Stage 0, Step 6: phone buttons](/results/stage-0-step-6/README.md)
+  - [Stage 0, Step 7: content](/results/stage-0-step-7/README.md)
   - [Stage 0, Step 8: ready for the Pi](/results/stage-0-step-8/README.md)
 - Decisions (ADRs)
   - [0001 — Requirements, architecture and ICDs in Markdown and YAML, SysML-ready](/decisions/0001-requirements-and-architecture-format.md)

@@ -1,6 +1,6 @@
 # Stage 0, Step 7: content
 
-> **Status:** In progress · **Date:** 2026-12-07 · **Plan:** [Step 7](../../stage-0-plan.md#step-7--content-owner-in-parallel) · **Open questions:** TBD-011 (name and voice) · **Interfaces:** [ICD-005](../../interfaces/ICD-005-theme-folder.md)
+> **Status:** Name open (TBD-011); eye art decided; voice lines drafted, stand-ins in, recordings to come · **Date:** 2026-12-07 to 2026-12-11 · **Plan:** [Step 7](../../stage-0-plan.md#step-7--content-owner-in-parallel) · **Open questions:** TBD-011 (name and voice) · **Interfaces:** [ICD-005](../../interfaces/ICD-005-theme-folder.md)
 
 **Done when:** the monster has a name, an eye art direction, and rough voice lines for
 every clip in the Halloween theme's pools in `themes/halloween/audio/`.
@@ -130,5 +130,11 @@ Run it again with:
 
 **Hear them in a show:** `bin/monster --sound` ([UT-007](../../user-tests.md#ut-007)).
 
-**Next: the owner's recordings.** How they get from the phone to this machine is still
-to be worked out with the owner.
+**Next: the owner's recordings (owner, 2026-12-11: record later).** The stand-ins carry
+the show until then. When they're recorded: the owner sends the phone's files as they
+are named and says which clip each one is; they're converted one by one with
+`.venv/bin/python -m tools.voice convert FILE --clip NAME`, replacing the stand-ins (the
+recordings are then marked in `sources.yaml` and never overwritten), and
+`tools.voice check` plus the live clip-length check run again. How the files reach this
+machine is still open: the owner copying them into a drop folder, or Taildrop (needs one
+`sudo` command from `gandriano`, and may not work on a tagged machine, lighthouse 020).
